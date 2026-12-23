@@ -61,12 +61,12 @@ pub fn input(
     if touches.iter_just_pressed().next().is_some() {
         phone.active = true;
     }
-    if !phone.active {
-        return;
-    }
+    // in a browser, size the screen before the first tap, so nothing moves under the finger
     let s = (h.min(w) / 600.0).clamp(0.55, 1.0);
-    scale.0 = s;
-    if *screen.get() != Screen::Playing {
+    if phone.active || cfg!(target_arch = "wasm32") {
+        scale.0 = s;
+    }
+    if !phone.active || *screen.get() != Screen::Playing {
         return;
     }
 
