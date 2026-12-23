@@ -48,6 +48,14 @@ jobs:
             kill -0 $game && echo "STILL RUNNING" >> results/run.log
             kill $game || true
           '
+      - name: Auto play test run
+        run: |
+          xvfb-run -a -s "-screen 0 1280x720x24" bash -c '
+            timeout 900 ./target/release/all_city_graffiti bot 600 > results/bot-run.log 2>&1
+            echo "exit code $?" >> results/bot-run.log
+          '
+          cp bot-test.log results/ || true
+          tail -c 100000 results/bot-run.log > b && mv b results/bot-run.log
       - name: Publish results
         if: always()
         run: |

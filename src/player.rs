@@ -83,6 +83,7 @@ pub fn player_movement(
     platforms: Res<Platforms>,
     climbables: Res<Climbables>,
     mut log: ResMut<Log>,
+    auto: Res<crate::autoplay::AutoPlay>,
     mut query: Query<(&mut Transform, &mut Motor), With<LocalPlayer>>,
 ) {
     let dt = time.delta_secs().min(0.05);
@@ -93,6 +94,10 @@ pub fn player_movement(
     }
     if keys.pressed(KeyCode::ArrowLeft) { rig.yaw += 1.8 * dt; }
     if keys.pressed(KeyCode::ArrowRight) { rig.yaw -= 1.8 * dt; }
+
+    if auto.on {
+        return;
+    }
 
     for (mut transform, mut motor) in &mut query {
         // ---- climbing toggle ----

@@ -9,11 +9,42 @@
   html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #141319; color: #fff;
     font-family: sans-serif; touch-action: none; -webkit-user-select: none; user-select: none; overscroll-behavior: none; }
   canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  #botlog { position: fixed; top: 4px; left: 50%; transform: translateX(-50%); z-index: 5; display: none;
+    padding: 8px 12px; border: 0; border-radius: 8px; background: #c01a2a; color: #fff; font-size: 13px; }
+  #logtext { position: fixed; inset: 40px 12px 12px; z-index: 5; display: none; font: 11px monospace; touch-action: pan-y;
+    -webkit-user-select: text; user-select: text; }
   #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; }
 </style>
 </head>
 <body>
 <div id="loading">Loading the city… the first visit can take a minute.</div>
+<button id="botlog">Copy bot log</button>
+<textarea id="logtext" readonly></textarea>
+<script>
+  // auto play writes its test log to the console; keep it so it can be copied
+  const lines = [], button = document.getElementById('botlog'), box = document.getElementById('logtext');
+  for (const kind of ['log', 'info']) {
+    const real = console[kind].bind(console);
+    console[kind] = (...args) => {
+      real(...args);
+      const text = String(args[0]), at = text.indexOf('BOTLOG ');
+      if (at < 0) return;
+      lines.push(text.slice(at + 7).split('%c')[0].trimEnd());
+      if (lines.length > 20000) lines.shift();
+      button.style.display = 'block';
+    };
+  }
+  button.addEventListener('click', async () => {
+    if (box.style.display === 'block') { box.style.display = 'none'; button.textContent = 'Copy bot log'; return; }
+    try {
+      await navigator.clipboard.writeText(lines.join('\n'));
+      button.textContent = 'Copied ' + lines.length + ' lines';
+      setTimeout(() => button.textContent = 'Copy bot log', 2000);
+    } catch (e) {
+      box.value = lines.join('\n'); box.style.display = 'block'; button.textContent = 'Close log';
+    }
+  });
+</script>
 <script type="module">
   import init from './all_city.js';
   const loading = document.getElementById('loading');

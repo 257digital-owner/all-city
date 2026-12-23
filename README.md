@@ -92,3 +92,7 @@ Everyone needs the same copy of the game. The port is TCP 7777
 There is no password or encryption. Only share the address with friends.
 The game ends when the host quits. Story progress is per session.
 
+
+## Auto play (bot testing)
+
+Press **P** (phone: **AUTO**) and the game plays your writer and records a log: walls picked, paints, stuck spots, money, fame and frame rate. On a computer it is saved as `bot-test.log`; on the web use **Copy bot log**. For an unattended run: `all_city_graffiti bot 600`.

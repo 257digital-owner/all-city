@@ -219,13 +219,13 @@ pub fn animate(
         let target = if motor.climbing { 0.0 } else { (flat / dt / 6.8).min(1.0) };
         walker.stride += (target - walker.stride) * (dt * 10.0).min(1.0);
 
-        let spraying = if local {
+        let spraying = if local && bot.is_none() {
             keys.pressed(KeyCode::KeyF) && paint.progress > 0.0
         } else {
-            bot.is_some_and(|b| b.paint_timer > 0.0)
+            bot.is_some_and(|b| b.path.is_empty() && b.target_wall.is_some() && b.paint_timer > 0.0)
         };
         if spraying {
-            let wall = if local { paint.target_wall } else { bot.and_then(|b| b.target_wall) };
+            let wall = match bot { Some(b) => b.target_wall, None => paint.target_wall };
             if let Some(w) = walls.0.iter().find(|w| Some(w.id) == wall) {
                 let turn = Quat::from_rotation_y(w.normal.x.atan2(w.normal.z));
                 if w.normal.y.abs() < 0.5 {

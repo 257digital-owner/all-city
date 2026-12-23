@@ -27,6 +27,7 @@ pub fn bot_ai(
     buildings: Res<Buildings>,
     nav: Res<NavGrid>,
     session: Res<Session>,
+    auto: Res<crate::autoplay::AutoPlay>,
     mut rng: ResMut<Rng>,
     mut queue: ResMut<PaintQueue>,
     mut players: Query<(&mut Transform, &mut Player, Option<&mut Bot>)>,
@@ -40,7 +41,7 @@ pub fn bot_ai(
 
     for (mut transform, mut player, bot) in &mut players {
         let Some(mut bot) = bot else { continue };
-        if player.human {
+        if player.human && !(player.is_local && auto.on) {
             continue;
         }
 
@@ -93,9 +94,30 @@ pub fn bot_ai(
                 };
             }
             bot.paint_timer = bot.kind.paint_time() * rng.range(0.8, 1.3);
-            if player.cans < 6 { player.cans = 14; }
-            if player.posters < 2 { player.posters = 8; }
-            if player.stickers < 5 { player.stickers = 24; }
+            if player.is_local {
+                // auto play pays for its supplies like you do
+                if player.cans < 6 { player.buy(false); }
+                if player.posters < 2 || player.stickers < 5 { player.buy(true); }
+                if !player.has_supplies(bot.kind) {
+                    let other = [GraffitiKind::Tag, GraffitiKind::ThrowUp, GraffitiKind::Sticker, GraffitiKind::Poster]
+                        .into_iter()
+                        .find(|k| player.has_supplies(*k));
+                    match other {
+                        Some(k) => bot.kind = k,
+                        None => {
+                            crate::autoplay::record(format!("OUT OF SUPPLIES money={} - waiting", player.money));
+                            bot.target_wall = None;
+                            bot.wait_timer = 10.0;
+                            continue;
+                        }
+                    }
+                }
+                bot.paint_timer = bot.kind.paint_time() * rng.range(0.8, 1.3);
+            } else {
+                if player.cans < 6 { player.cans = 14; }
+                if player.posters < 2 { player.posters = 8; }
+                if player.stickers < 5 { player.stickers = 24; }
+            }
 
             // work out the walk there, around the buildings
             let route = bot
@@ -105,8 +127,16 @@ pub fn bot_ai(
             bot.stuck_timer = 0.0;
             bot.last_pos = transform.translation;
             match route {
-                Some(path) => bot.path = path,
+                Some(path) => {
+                    if let Some(w) = walls.0.iter().find(|w| Some(w.id) == bot.target_wall) {
+                        crate::autoplay::record(format!("{} heads to wall #{} ({} {}) for a {}, {} waypoints",
+                            player.tag, w.id, w.district, w.zone.label(), bot.kind.label(), path.len()));
+                    }
+                    bot.path = path;
+                }
                 None => {
+                    crate::autoplay::record(format!("NO PATH {} from ({:.0},{:.0}) to wall #{:?}",
+                        player.tag, transform.translation.x, transform.translation.z, bot.target_wall));
                     // no way there: think again in a moment
                     bot.target_wall = None;
                     bot.wait_timer = 0.5;
@@ -144,6 +174,8 @@ pub fn bot_ai(
                 bot.last_pos = transform.translation;
                 bot.stuck_timer = 0.0;
             } else if bot.stuck_timer > 3.0 {
+                crate::autoplay::record(format!("STUCK {} at ({:.1},{:.1}) heading to wall #{wall_id}",
+                    player.tag, transform.translation.x, transform.translation.z));
                 bot.target_wall = None;
                 bot.path.clear();
             }

@@ -24,6 +24,7 @@ const { chromium } = require('playwright');
   await touch('touchStart', [{ x: 844 - 110 * s, y: 390 - 120 * s }]);
   await wait(60); await shot('m4-holding');
   await wait(90); await touch('touchEnd', []); await wait(10); await shot('m4-painted');
+  await hold(844 - 560 * s, 390 - 55 * s, 1.5); await wait(150); await shot('m6-auto');
   await page.setViewportSize({ width: 390, height: 844 }); await wait(8); await shot('m5-upright');
   console.log(crashed ? 'CRASHED' : 'NO PANIC');
   await browser.close();

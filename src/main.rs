@@ -9,6 +9,7 @@
 //! Ground walls, scaffold walls, heaven spots, rooftops, billboards.
 
 mod art;
+mod autoplay;
 mod bots;
 mod city;
 mod graffiti;
@@ -81,7 +82,12 @@ pub enum Screen {
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
-    let session = if args.is_empty() {
+    // `bot [SECONDS]`: a solo game that plays itself and writes a test log
+    let bot_run = (args.first().map(String::as_str) == Some("bot"))
+        .then(|| args.get(1).and_then(|s| s.parse::<f32>().ok()).unwrap_or(600.0));
+    let session = if bot_run.is_some() {
+        Some(net::Session::solo())
+    } else if args.is_empty() {
         None
     } else {
         match net::Session::from_args(&args) {
@@ -107,6 +113,10 @@ fn main() {
         Some(s) => app.insert_resource(s).insert_state(Screen::Playing),
         None => app.init_state::<Screen>(),
     };
+    let mut auto = autoplay::AutoPlay::default();
+    auto.on = bot_run.is_some();
+    auto.limit = bot_run;
+    app.insert_resource(auto);
     app.init_resource::<PaintQueue>()
         .init_resource::<touch::Phone>()
         .add_systems(PreUpdate, touch::input.after(bevy::input::InputSystem))
@@ -136,6 +146,7 @@ fn main() {
                 player::player_movement,
                 player::camera_follow,
                 graffiti::graffiti_input,
+                autoplay::run,
                 bots::bot_ai,
                 graffiti::commit_paints,
                 missions::missions_system,

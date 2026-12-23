@@ -363,7 +363,9 @@ pub struct Log(pub Vec<String>);
 
 impl Log {
     pub fn push(&mut self, msg: impl Into<String>) {
-        self.0.push(msg.into());
+        let msg = msg.into();
+        crate::autoplay::record(format!("FEED {msg}"));
+        self.0.push(msg);
         if self.0.len() > 30 {
             self.0.remove(0);
         }

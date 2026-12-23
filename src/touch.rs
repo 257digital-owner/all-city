@@ -26,7 +26,8 @@ pub struct Sideways;
 
 // all sizes are in UI units; positions are from the bottom corners
 const STICK: (f32, f32, f32) = (140.0, 140.0, 95.0);
-const BUTTONS: [(&str, f32, f32, f32); 7] = [
+const BUTTONS: [(&str, f32, f32, f32); 8] = [
+    ("AUTO", 560.0, 55.0, 38.0),
     ("PAINT", 110.0, 120.0, 72.0),
     ("JUMP", 265.0, 80.0, 52.0),
     ("CLIMB", 262.0, 200.0, 52.0),
@@ -106,6 +107,7 @@ pub fn input(
                 }
                 "CANS" => KeyCode::KeyB,
                 "PASTE" => KeyCode::KeyV,
+                "AUTO" => KeyCode::KeyP,
                 _ => KeyCode::KeyH,
             }),
             None => {

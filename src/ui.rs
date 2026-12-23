@@ -105,6 +105,7 @@ pub fn hud_update(
     mut lines: Query<(&BoardRow, &mut TextSpan, &mut TextColor)>,
     mut help: Local<bool>,
     phone: Res<Phone>,
+    auto: Res<crate::autoplay::AutoPlay>,
 ) {
     let Some(me) = players.iter().find(|p| p.is_local) else { return };
     if keys.just_pressed(KeyCode::KeyH) {
@@ -165,7 +166,11 @@ pub fn hud_update(
                     node.left = Val::Percent(21.0);
                 }
                 let hint = if phone { "" } else { "\nH controls   Esc menu" };
-                format!("[{}]  {}{bar}{hint}", paint.selected.label(), paint.prompt)
+                if auto.on {
+                    format!("AUTO PLAY - recording a test log. {} to stop.", if phone { "Tap AUTO" } else { "Press P" })
+                } else {
+                    format!("[{}]  {}{bar}{hint}", paint.selected.label(), paint.prompt)
+                }
             }
             Hud::Help => {
                 node.display = if *help || free { Display::Flex } else { Display::None };
@@ -174,11 +179,11 @@ pub fn hud_update(
                     node.left = Val::Percent(22.0);
                     "Left stick moves (push far to sprint). Drag to look.\n\
                      PAINT: hold at a wall.  STYLE: tag, throw-up, piece, poster, sticker.\n\
-                     CLIMB: ladders.  CANS / PASTE: buy supplies.  ?: close this."
+                     CLIMB: ladders.  CANS / PASTE: buy supplies.  AUTO: bot plays.  ?: close this."
                         .to_string()
                 } else { format!(
                     "WASD move    Shift sprint    Space jump\nE climb ladder    Hold F paint\n\
-                     1 tag  2 throw-up  3 piece  4 poster  5 sticker\nB buy cans    V buy posters and stickers{mouse}"
+                     1 tag  2 throw-up  3 piece  4 poster  5 sticker\nB buy cans    V buy posters and stickers\nP auto play (writes bot-test.log){mouse}"
                 ) }
             }
         };

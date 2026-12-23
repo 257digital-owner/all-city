@@ -400,6 +400,9 @@ pub fn commit_paints(
             }
         }
         existing.push((out.entity, out.new_graffiti.clone()));
+        crate::autoplay::record(format!("PAINTED {} {} on wall #{} ({} {}) fame {:+} :: {}",
+            record.tag, record.kind.label(), wall.id, wall.district, wall.zone.label(),
+            out.attacker_fame, out.log));
 
         if authority {
             for mut p in &mut players {
