@@ -95,7 +95,8 @@ pub fn update(
     mut commands: Commands,
     mut next: ResMut<NextState<Screen>>,
     mut exit: EventWriter<AppExit>,
-    mut rows: Query<(&Interaction, &Row, &mut BackgroundColor)>,
+    clicked: Query<(&Interaction, &Row), Changed<Interaction>>,
+    mut rows: Query<(&Row, &mut BackgroundColor)>,
     mut labels: Query<(&Label, &mut Text), Without<Message>>,
     mut message: Query<&mut Text, With<Message>>,
 ) {
@@ -126,16 +127,13 @@ pub fn update(
             _ => {}
         }
     }
-    for (interaction, row, _) in &rows {
-        match interaction {
-            Interaction::Pressed if menu.connecting == 0 => {
-                // react once per click, not every frame the button is held
-                if menu.row != row.0 || menu.is_changed() {
-                    menu.row = row.0;
-                }
+    // a click acts once; clicking a text box only selects it
+    for (interaction, row) in &clicked {
+        if *interaction == Interaction::Pressed && menu.connecting == 0 {
+            menu.row = row.0;
+            if row.0 != NAME && row.0 != ADDRESS {
                 go = Some(row.0);
             }
-            _ => {}
         }
     }
 
@@ -178,7 +176,7 @@ pub fn update(
         next.set(Screen::Playing);
     }
 
-    for (_, row, mut bg) in &mut rows {
+    for (row, mut bg) in &mut rows {
         bg.0 = if row.0 == menu.row { Color::srgb(0.75, 0.10, 0.16) } else { Color::srgb(0.17, 0.16, 0.20) };
     }
     for (label, mut text) in &mut labels {

@@ -37,8 +37,9 @@ jobs:
             shot() { import -window root results/$1.png; }
             hold() { xdotool keydown $1; sleep $2; xdotool keyup $1; }
             sleep 25; shot 1-menu
-            xdotool mousemove 640 360
-            xdotool key Return; sleep 20; shot 2-start
+            win=$(xdotool search --name "ALL CITY" | head -1)
+            xdotool mousemove 640 333; sleep 2; xdotool mousedown 1; sleep 2; xdotool mouseup 1
+            xdotool windowfocus $win; sleep 20; shot 2-start
             hold w 25; sleep 3; shot 3-at-wall
             xdotool key 2; hold f 14; sleep 8; shot 4-painted
             sleep 90; shot 5-later
