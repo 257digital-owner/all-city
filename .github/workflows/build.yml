@@ -1,0 +1,89 @@
+name: build
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: build
+  cancel-in-progress: true
+
+jobs:
+  # Linux first: compile, boot the game on a virtual screen, and write what
+  # happened (compiler output, game log, screenshots) to the ci-results branch.
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: System packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libasound2-dev libudev-dev libwayland-dev libxkbcommon-dev \
+            libxkbcommon-x11-0 xvfb mesa-vulkan-drivers xdotool imagemagick
+      - name: Compile
+        run: |
+          mkdir -p results
+          set -o pipefail
+          cargo build --release --color never 2>&1 | tee results/build.log
+      - name: Boot and screenshot
+        run: |
+          xvfb-run -a -s "-screen 0 1280x720x24" bash -c '
+            ./target/release/all_city_graffiti > results/run.log 2>&1 &
+            game=$!
+            sleep 40; import -window root results/shot1.png
+            sleep 30; import -window root results/shot2.png
+            kill -0 $game && echo "STILL RUNNING" >> results/run.log
+            kill $game || true
+          '
+      - name: Publish results
+        if: always()
+        run: |
+          cd results
+          git init -q -b ci-results
+          git config user.name ci
+          git config user.email ci@users.noreply.github.com
+          echo "$GITHUB_SHA" > commit.txt
+          tail -c 200000 build.log > b && mv b build.log
+          git add -A
+          git commit -qm "results for $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-results
+
+  # Downloadable games, only once the check passes.
+  package:
+    needs: check
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, name: AllCity-Windows }
+          - { os: macos-latest, name: AllCity-Mac }
+          - { os: ubuntu-latest, name: AllCity-Linux }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libasound2-dev libudev-dev libwayland-dev libxkbcommon-dev
+      - run: cargo build --release
+      - shell: bash
+        run: |
+          mkdir out
+          cp README.md out/
+          if [ "$RUNNER_OS" = Windows ]; then
+            cp target/release/all_city_graffiti.exe out/AllCity.exe
+          else
+            cp target/release/all_city_graffiti out/AllCity
+            tar -C out -czf AllCity.tar.gz . && rm out/* && mv AllCity.tar.gz out/
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: out/
