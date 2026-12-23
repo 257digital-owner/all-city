@@ -20,7 +20,7 @@ files!("1", "2", "3", "4", "5", "6", "7", "8");
 
 /// Outfit colour of each writer: paint, fame board and fallback.
 const COLOURS: [(f32, f32, f32); 8] = [
-    (0.42, 0.42, 0.48), // black hoodie (lifted so it reads on screen)
+    (0.60, 0.60, 0.68), // black hoodie (lifted so it reads on screen)
     (1.00, 0.80, 0.05), // yellow puffer
     (0.25, 0.48, 0.80), // denim
     (0.45, 0.58, 0.18), // olive
