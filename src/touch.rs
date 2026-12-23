@@ -13,6 +13,8 @@ pub struct Phone {
     /// keys we are holding down, so we never release a real keyboard key
     held: Vec<KeyCode>,
     stick: Option<u64>,
+    /// picked once per tap, so holding STYLE does not race through them all
+    style: Option<KeyCode>,
 }
 
 #[derive(Component)]
@@ -93,7 +95,15 @@ pub fn input(
                 "PAINT" => KeyCode::KeyF,
                 "JUMP" => KeyCode::Space,
                 "CLIMB" => KeyCode::KeyE,
-                "STYLE" => next_style(paint.selected),
+                "STYLE" => {
+                    if touches.just_pressed(t.id()) {
+                        phone.style = Some(next_style(paint.selected));
+                    }
+                    match phone.style {
+                        Some(key) => key,
+                        None => continue,
+                    }
+                }
                 "CANS" => KeyCode::KeyB,
                 "PASTE" => KeyCode::KeyV,
                 _ => KeyCode::KeyH,

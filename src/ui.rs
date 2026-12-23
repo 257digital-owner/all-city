@@ -143,9 +143,9 @@ pub fn hud_update(
                     String::new()
                 };
                 if phone {
-                    node.bottom = Val::Auto;
-                    node.top = Val::Px(150.0);
-                    node.left = Val::Percent(30.0);
+                    // bottom middle, between the stick and the buttons
+                    node.bottom = Val::Px(10.0);
+                    node.left = Val::Percent(21.0);
                 }
                 let hint = if phone { "" } else { "\nH controls   Esc menu" };
                 format!("[{}]  {}{bar}{hint}", paint.selected.label(), paint.prompt)
