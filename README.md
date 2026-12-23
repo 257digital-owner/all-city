@@ -4,8 +4,10 @@
 
 ## Run
 ```
-cargo run
+cargo run --release
 ```
+A title screen lets you pick your name and play solo, host or join.
+**Esc** frees the mouse (Q then quits), **H** shows the controls.
 First build compiles Bevy, takes a while. After that it is fast.
 
 ## What is in it
@@ -66,7 +68,8 @@ Heaven 2.2x, Billboard 3x, times district (Downtown 1.5x).
 - `src/nav.rs` - street pathfinding for rivals
 - `src/missions.rs` - story chapters + side missions, event-driven
 - `src/net.rs` - host / join over TCP, host-authoritative paint
-- `src/ui.rs` - HUD, leaderboard, feed
+- `src/menu.rs` - title screen
+- `src/ui.rs` - HUD, leaderboard, feed, mouse lock
 
 ## Play online (up to 8)
 One person hosts, everyone else joins. Bots fill the empty slots.

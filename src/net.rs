@@ -263,6 +263,8 @@ pub struct Session {
     pub local_id: u8,
     pub local_tag: String,
     pub port: u16,
+    /// This machine's address on the local network, for friends to type.
+    pub address: String,
     clock: f32,
     since_send: f32,
     since_stats: f32,
@@ -279,7 +281,7 @@ pub struct Session {
 impl Session {
     fn new(mode: NetMode, local_id: u8, tag: &str) -> Self {
         Self {
-            mode, local_id, local_tag: clean_tag(tag), port: 0,
+            mode, local_id, local_tag: clean_tag(tag), port: 0, address: String::new(),
             clock: 0.0, since_send: 0.0, since_stats: 0.0,
             events: None, remotes: HashMap::new(), history: Vec::new(),
             to_host: None, from_host: None, targets: HashMap::new(),
@@ -299,6 +301,7 @@ impl Session {
         let listener = TcpListener::bind(("0.0.0.0", port))?;
         let mut s = Self::new(NetMode::Host, 0, tag);
         s.port = listener.local_addr()?.port();
+        s.address = local_address();
         let (tx, rx) = sync_channel(512);
         s.events = Some(Mutex::new(rx));
         std::thread::spawn(move || {
@@ -378,7 +381,7 @@ impl Session {
     pub fn status(&self) -> String {
         match self.mode {
             NetMode::Solo => "SOLO".into(),
-            NetMode::Host => format!("HOSTING on port {} - {} joined", self.port, self.remotes.len()),
+            NetMode::Host => format!("HOSTING {}:{} - {} joined", self.address, self.port, self.remotes.len()),
             NetMode::Client if self.from_host.is_some() => format!("ONLINE - slot {}", self.local_id + 1),
             NetMode::Client => "DISCONNECTED - restart to rejoin".into(),
         }
@@ -422,6 +425,18 @@ impl Session {
     pub fn stories(&mut self) -> impl Iterator<Item = (u8, &mut StoryState)> {
         self.remotes.iter_mut().map(|(id, r)| (*id, &mut r.story))
     }
+}
+
+/// Asks the system which address it would use to reach the internet.
+/// Nothing is sent.
+fn local_address() -> String {
+    std::net::UdpSocket::bind("0.0.0.0:0")
+        .and_then(|s| {
+            s.connect("192.0.2.1:9")?;
+            s.local_addr()
+        })
+        .map(|a| a.ip().to_string())
+        .unwrap_or_else(|_| "your address".into())
 }
 
 // ------------------------------------------------------------ host rules

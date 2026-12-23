@@ -226,9 +226,6 @@ pub struct LocalPlayer;
 #[derive(Component)]
 pub struct MainCamera;
 
-#[derive(Component)]
-pub struct HudText;
-
 #[derive(Component, Default)]
 pub struct Motor {
     pub vy: f32,

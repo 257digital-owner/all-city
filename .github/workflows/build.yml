@@ -34,8 +34,15 @@ jobs:
           xvfb-run -a -s "-screen 0 1280x720x24" bash -c '
             ./target/release/all_city_graffiti > results/run.log 2>&1 &
             game=$!
-            sleep 40; import -window root results/shot1.png
-            sleep 30; import -window root results/shot2.png
+            shot() { import -window root results/$1.png; }
+            hold() { xdotool keydown $1; sleep $2; xdotool keyup $1; }
+            sleep 25; shot 1-menu
+            xdotool mousemove 640 360
+            xdotool key Return; sleep 20; shot 2-start
+            hold w 25; sleep 3; shot 3-at-wall
+            xdotool key 2; hold f 14; sleep 8; shot 4-painted
+            sleep 90; shot 5-later
+            xdotool key Escape; sleep 3; shot 6-esc
             kill -0 $game && echo "STILL RUNNING" >> results/run.log
             kill $game || true
           '

@@ -12,6 +12,7 @@ mod art;
 mod bots;
 mod city;
 mod graffiti;
+mod menu;
 mod missions;
 mod nav;
 mod net;
@@ -66,45 +67,64 @@ fn setup(
         walls.0.len(), climbables.0.len()));
 }
 
+/// Title screen first, unless started with `-- host` or `-- join`.
+#[derive(States, Default, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum Screen {
+    #[default]
+    Menu,
+    Playing,
+}
+
 fn main() {
-    // solo, host or join: see net.rs. A join connects before the window opens.
     let args: Vec<String> = std::env::args().skip(1).collect();
-    let session = match net::Session::from_args(&args) {
-        Ok(s) => s,
-        Err(why) => {
-            eprintln!("{why}");
-            std::process::exit(1);
+    let session = if args.is_empty() {
+        None
+    } else {
+        match net::Session::from_args(&args) {
+            Ok(s) => Some(s),
+            Err(why) => {
+                eprintln!("{why}");
+                std::process::exit(1);
+            }
         }
     };
 
-    App::new()
-        .insert_resource(session)
-        .init_resource::<PaintQueue>()
-        .add_plugins(DefaultPlugins.set(WindowPlugin {
-            primary_window: Some(Window {
-                title: "ALL CITY - Graffiti Wars (8 players)".into(),
-                resolution: (1280.0, 720.0).into(),
-                ..default()
-            }),
+    let mut app = App::new();
+    app.add_plugins(DefaultPlugins.set(WindowPlugin {
+        primary_window: Some(Window {
+            title: "ALL CITY - Graffiti Wars".into(),
+            resolution: (1280.0, 720.0).into(),
             ..default()
-        }))
+        }),
+        ..default()
+    }));
+    match session {
+        Some(s) => app.insert_resource(s).insert_state(Screen::Playing),
+        None => app.init_state::<Screen>(),
+    };
+    app.init_resource::<PaintQueue>()
+        .init_resource::<menu::Menu>()
+        .init_resource::<art::ArtCache>()
+        .init_resource::<nav::NavGrid>()
         .init_resource::<Walls>()
         .init_resource::<Buildings>()
         .init_resource::<Climbables>()
         .init_resource::<Platforms>()
-        .init_resource::<nav::NavGrid>()
-        .init_resource::<art::ArtCache>()
         .init_resource::<PaintState>()
         .init_resource::<CameraRig>()
         .init_resource::<EventQueue>()
         .init_resource::<Log>()
         .init_resource::<missions::StoryState>()
         .insert_resource(Rng(0x9E37_79B9_7F4A_7C15))
-        .add_systems(Startup, setup)
+        .add_systems(OnEnter(Screen::Menu), menu::open)
+        .add_systems(OnExit(Screen::Menu), menu::close)
+        .add_systems(Update, menu::update.run_if(in_state(Screen::Menu)))
+        .add_systems(OnEnter(Screen::Playing), (setup, ui::lock_mouse))
         .add_systems(
             Update,
             (
                 net::receive,
+                ui::mouse_and_quit,
                 player::player_movement,
                 player::camera_follow,
                 graffiti::graffiti_input,
@@ -116,7 +136,8 @@ fn main() {
                 ui::hud_update,
                 art::deliver_art,
             )
-                .chain(),
+                .chain()
+                .run_if(in_state(Screen::Playing)),
         )
         .run();
 }
