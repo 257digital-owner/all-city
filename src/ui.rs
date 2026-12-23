@@ -17,6 +17,10 @@ pub enum Hud {
     Help,
 }
 
+/// one coloured line of the fame board
+#[derive(Component)]
+pub struct BoardRow(usize);
+
 pub fn spawn_hud(commands: &mut Commands) {
     let px = Val::Px;
     let panels = [
@@ -29,7 +33,7 @@ pub fn spawn_hud(commands: &mut Commands) {
     for (part, mut node, size) in panels {
         node.position_type = PositionType::Absolute;
         node.padding = UiRect::all(px(8.0));
-        commands.spawn((
+        let mut panel = commands.spawn((
             node,
             BackgroundColor(Color::srgba(0.0, 0.0, 0.0, 0.6)),
             Text::new(""),
@@ -37,6 +41,14 @@ pub fn spawn_hud(commands: &mut Commands) {
             TextColor(Color::WHITE),
             part,
         ));
+        if part == Hud::Board {
+            panel.with_children(|p| {
+                for i in 0..MAX_PLAYERS {
+                    p.spawn((TextSpan::default(), TextFont { font_size: size, ..default() },
+                        TextColor(Color::WHITE), BoardRow(i)));
+                }
+            });
+        }
     }
     commands.spawn((
         Node { position_type: PositionType::Absolute, left: Val::Percent(49.6), top: Val::Percent(48.5), ..default() },
@@ -90,6 +102,7 @@ pub fn hud_update(
     graffiti: Query<&Graffiti>,
     windows: Query<&Window, With<PrimaryWindow>>,
     mut panels: Query<(&Hud, &mut Text, &mut Node)>,
+    mut lines: Query<(&BoardRow, &mut TextSpan, &mut TextColor)>,
     mut help: Local<bool>,
     phone: Res<Phone>,
 ) {
@@ -100,11 +113,18 @@ pub fn hud_update(
     let phone = phone.active;
     let free = !phone && windows.iter().any(|w| w.cursor_options.grab_mode == CursorGrabMode::None);
 
-    let mut board: Vec<(&str, i32, usize)> = players
+    let mut board: Vec<(&str, i32, usize, Color)> = players
         .iter()
-        .map(|p| (p.tag.as_str(), p.fame, graffiti.iter().filter(|g| g.owner == p.id && g.active).count()))
+        .map(|p| (p.tag.as_str(), p.fame, graffiti.iter().filter(|g| g.owner == p.id && g.active).count(), p.color))
         .collect();
     board.sort_by(|a, b| b.1.cmp(&a.1));
+
+    for (row, mut span, mut colour) in &mut lines {
+        if let Some((tag, fame, up, outfit)) = board.get(row.0) {
+            **span = format!("\n{}. {tag}  {fame} fame  {up} up", row.0 + 1);
+            colour.0 = *outfit;
+        }
+    }
 
     for (part, mut text, mut node) in &mut panels {
         **text = match part {
@@ -114,14 +134,11 @@ pub fn hud_update(
                 objective_text(&story), side_text(&story),
             ),
             Hud::Board => {
-                let rows: Vec<String> = board
-                    .iter()
-                    .enumerate()
-                    .map(|(i, (tag, fame, up))| format!("{}. {tag}  {fame} fame  {up} up", i + 1))
-                    .collect();
-                // no room for the board on a phone; the feed goes there
-                node.display = if phone { Display::None } else { Display::Flex };
-                format!("{}\n{}", session.status(), rows.join("\n"))
+                // on a phone it sits under the feed
+                if phone {
+                    node.top = Val::Px(95.0);
+                }
+                session.status()
             }
             Hud::Feed => {
                 if phone {

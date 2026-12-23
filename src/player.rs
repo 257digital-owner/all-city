@@ -19,6 +19,7 @@ pub fn spawn_players(
     commands: &mut Commands,
     meshes: &mut Assets<Mesh>,
     materials: &mut Assets<StandardMaterial>,
+    images: &mut Assets<Image>,
     local_id: u8,
     local_tag: &str,
 ) {
@@ -68,44 +69,8 @@ pub fn spawn_players(
                 last_pos: spawn,
             });
         }
-        // body parts as children; transform origin = feet.
-        // Front is -Z: cap brim forward, backpack behind.
-        e.with_children(|parent| {
-            parent.spawn((
-                Mesh3d(meshes.add(Capsule3d::new(0.34, 0.95))),
-                MeshMaterial3d(materials.add(StandardMaterial {
-                    base_color: color,
-                    perceptual_roughness: 0.8,
-                    ..default()
-                })),
-                Transform::from_xyz(0.0, 0.95, 0.0),
-            ));
-            parent.spawn((
-                Mesh3d(meshes.add(Sphere::new(0.27))),
-                MeshMaterial3d(materials.add(StandardMaterial {
-                    base_color: Color::srgb(0.82, 0.62, 0.48),
-                    perceptual_roughness: 0.7,
-                    ..default()
-                })),
-                Transform::from_xyz(0.0, 1.92, 0.0),
-            ));
-            parent.spawn((
-                Mesh3d(meshes.add(Cuboid::new(0.5, 0.10, 0.55))),
-                MeshMaterial3d(materials.add(StandardMaterial {
-                    base_color: Color::BLACK,
-                    ..default()
-                })),
-                Transform::from_xyz(0.0, 2.12, -0.10),
-            ));
-            parent.spawn((
-                Mesh3d(meshes.add(Cuboid::new(0.55, 0.75, 0.30))),
-                MeshMaterial3d(materials.add(StandardMaterial {
-                    base_color: Color::srgb(0.12, 0.12, 0.14),
-                    ..default()
-                })),
-                Transform::from_xyz(0.0, 1.15, 0.42),
-            ));
-        });
+        // transform origin = feet, front = -Z
+        crate::writers::dress(&mut e, id, spawn, meshes, materials, images);
     }
 }
 

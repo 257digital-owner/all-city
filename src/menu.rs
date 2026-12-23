@@ -2,6 +2,7 @@
 
 use crate::net::{Session, DEFAULT_PORT};
 use crate::types::LOCAL_TAG;
+use crate::writers;
 use crate::Screen;
 use bevy::input::keyboard::{Key, KeyboardInput};
 use bevy::prelude::*;
@@ -39,12 +40,14 @@ pub struct Row(usize);
 pub struct Label(usize);
 #[derive(Component)]
 pub struct Message;
+#[derive(Component)]
+pub struct Pick(usize);
 
 fn line(text: &str, size: f32, colour: Color) -> (Text, TextFont, TextColor) {
     (Text::new(text), TextFont { font_size: size, ..default() }, TextColor(colour))
 }
 
-pub fn open(mut commands: Commands) {
+pub fn open(mut commands: Commands, mut images: ResMut<Assets<Image>>) {
     commands.spawn((Camera2d, MenuThing));
     commands
         .spawn((
@@ -61,9 +64,12 @@ pub fn open(mut commands: Commands) {
             MenuThing,
         ))
         .with_children(|root| {
-            root.spawn(line("ALL CITY", 84.0, Color::srgb(0.95, 0.15, 0.20)));
+            root.spawn(line("ALL CITY", 64.0, Color::srgb(0.95, 0.15, 0.20)));
             root.spawn(line("GRAFFITI WARS", 28.0, Color::srgb(1.0, 0.80, 0.05)));
             for i in 0..ROWS {
+                if i == SOLO {
+                    spawn_picks(root, &mut images);
+                }
                 root.spawn((
                     Button,
                     Row(i),
@@ -83,6 +89,27 @@ pub fn open(mut commands: Commands) {
         });
 }
 
+/// character select: the eight front views
+fn spawn_picks(root: &mut ChildSpawnerCommands, images: &mut Assets<Image>) {
+    root.spawn(Node { column_gap: Val::Px(6.0), ..default() }).with_children(|row| {
+        for i in 0..8 {
+            row.spawn((
+                Button,
+                Pick(i),
+                Node { padding: UiRect::all(Val::Px(4.0)), ..default() },
+                BackgroundColor(Color::BLACK),
+            ))
+            .with_children(|b| {
+                let size = Node { width: Val::Px(64.0), height: Val::Px(128.0), ..default() };
+                match writers::portrait(i) {
+                    Some(img) => b.spawn((ImageNode::new(images.add(img)), size)),
+                    None => b.spawn((size, BackgroundColor(writers::colour_of_writer(i)))),
+                };
+            });
+        }
+    });
+}
+
 pub fn close(mut commands: Commands, things: Query<Entity, With<MenuThing>>) {
     for e in &things {
         commands.entity(e).despawn();
@@ -97,10 +124,17 @@ pub fn update(
     mut next: ResMut<NextState<Screen>>,
     mut exit: EventWriter<AppExit>,
     clicked: Query<(&Interaction, &Row), Changed<Interaction>>,
-    mut rows: Query<(&Row, &mut BackgroundColor)>,
+    mut rows: Query<(&Row, &mut BackgroundColor), Without<Pick>>,
     mut labels: Query<(&Label, &mut Text), Without<Message>>,
     mut message: Query<&mut Text, With<Message>>,
+    picked: Query<(&Interaction, &Pick), Changed<Interaction>>,
+    mut picks: Query<(&Pick, &mut BackgroundColor), Without<Row>>,
 ) {
+    for (interaction, pick) in &picked {
+        if *interaction == Interaction::Pressed {
+            writers::choose(pick.0);
+        }
+    }
     let mut go = None;
     for ev in typed.read() {
         if !ev.state.is_pressed() || menu.connecting > 0 {
@@ -111,6 +145,8 @@ pub fn update(
             Key::ArrowUp => menu.row = (row + ROWS - 1) % ROWS,
             Key::ArrowDown | Key::Tab => menu.row = (row + 1) % ROWS,
             Key::Enter => go = Some(row),
+            Key::ArrowLeft => writers::choose(writers::chosen() + 7),
+            Key::ArrowRight => writers::choose(writers::chosen() + 1),
             Key::Backspace => {
                 if row == NAME { menu.name.pop(); }
                 if row == ADDRESS { menu.address.pop(); }
@@ -173,12 +209,19 @@ pub fn update(
         }
     }
     if let Some(session) = start {
+        // online games keep the writers in slot order on every machine
+        if go != Some(SOLO) {
+            writers::choose(0);
+        }
         commands.insert_resource(session);
         next.set(Screen::Playing);
     }
 
     for (row, mut bg) in &mut rows {
         bg.0 = if row.0 == menu.row { Color::srgb(0.75, 0.10, 0.16) } else { Color::srgb(0.17, 0.16, 0.20) };
+    }
+    for (pick, mut bg) in &mut picks {
+        bg.0 = if pick.0 == writers::chosen() { Color::srgb(0.95, 0.15, 0.20) } else { Color::srgb(0.30, 0.29, 0.34) };
     }
     for (label, mut text) in &mut labels {
         let cursor = if label.0 == menu.row { "_" } else { "" };
@@ -194,9 +237,9 @@ pub fn update(
     for mut text in &mut message {
         **text = if menu.message.is_empty() {
             if cfg!(target_arch = "wasm32") {
-                "Tap or click Play. Online play is in the computer download.".into()
+                "Pick a writer, then Play. Online play is in the computer download.".into()
             } else {
-                "Arrows and Enter, or click. To join, type the host's address.".into()
+                "Pick a writer. Arrows and Enter, or click. To join, type the host's address.".into()
             }
         } else {
             menu.message.clone()

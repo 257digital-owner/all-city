@@ -401,16 +401,7 @@ pub fn hash2(x: i32, z: i32) -> u32 {
 }
 
 pub fn player_color(id: u8) -> Color {
-    match id % 8 {
-        0 => Color::srgb(0.95, 0.15, 0.20),
-        1 => Color::srgb(0.10, 0.55, 1.00),
-        2 => Color::srgb(1.00, 0.80, 0.05),
-        3 => Color::srgb(0.15, 0.90, 0.35),
-        4 => Color::srgb(0.75, 0.25, 1.00),
-        5 => Color::srgb(1.00, 0.45, 0.05),
-        6 => Color::srgb(0.05, 0.90, 0.90),
-        _ => Color::srgb(1.00, 0.35, 0.75),
-    }
+    crate::writers::colour_of_writer(crate::writers::writer_of(id))
 }
 
 pub const BOT_IDENTITIES: [(&str, &str); 7] = [

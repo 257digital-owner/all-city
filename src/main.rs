@@ -20,6 +20,7 @@ mod player;
 mod touch;
 mod types;
 mod ui;
+mod writers;
 
 use bevy::prelude::*;
 use types::*;
@@ -34,6 +35,7 @@ fn setup(
     mut platforms: ResMut<Platforms>,
     mut nav: ResMut<nav::NavGrid>,
     mut log: ResMut<Log>,
+    mut images: ResMut<Assets<Image>>,
     session: Res<net::Session>,
 ) {
     commands.insert_resource(ClearColor(Color::srgb(0.55, 0.75, 0.92)));
@@ -59,7 +61,7 @@ fn setup(
         &mut walls, &mut buildings, &mut climbables, &mut platforms,
     );
     *nav = nav::NavGrid::build(&buildings.0, &platforms.0);
-    player::spawn_players(&mut commands, &mut meshes, &mut materials,
+    player::spawn_players(&mut commands, &mut meshes, &mut materials, &mut images,
         session.local_id, &session.local_tag);
     ui::spawn_hud(&mut commands);
 
@@ -138,6 +140,7 @@ fn main() {
                 graffiti::commit_paints,
                 missions::missions_system,
                 player::upkeep,
+                writers::animate,
                 net::send,
                 ui::hud_update,
                 art::deliver_art,
