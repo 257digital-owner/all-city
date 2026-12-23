@@ -1,0 +1,97 @@
+[     0.0s] AUTO PLAY ON writer=1 platform=linux/x86_64 (street and alley walls only)
+[     0.0s] FEED Auto play on. P or AUTO to take back control.
+[     0.0s] STATUS pos=(0,0.0,16) fame=0 money=100 cans=12 posters=6 stickers=20 heat=0 works_up=0 fps=17 worst_frame=57ms
+[     3.5s] ACE heads to wall #1008 (Downtown ALLEY) for a TAG, 7 waypoints
+[    11.8s] VEX heads to wall #945 (The Docks STREET) for a TAG, 3 waypoints
+[    21.8s] MIRA heads to wall #1500 (The Docks STREET) for a THROW-UP, 3 waypoints
+[    30.1s] STATUS pos=(5,0.0,-8) fame=0 money=100 cans=12 posters=6 stickers=20 heat=0 works_up=0 fps=3 worst_frame=425ms
+[    31.1s] SL8 heads to wall #1606 (The Yards STREET) for a THROW-UP, 5 waypoints
+[    39.0s] JUNO heads to wall #1143 (The Docks ALLEY) for a THROW-UP, 1 waypoints
+[    46.5s] ROOK heads to wall #1615 (The Docks STREET) for a TAG, 3 waypoints
+[    53.1s] PALE heads to wall #870 (The Yards ALLEY) for a TAG, 1 waypoints
+[    60.1s] STATUS pos=(23,0.0,-42) fame=0 money=100 cans=12 posters=6 stickers=20 heat=0 works_up=0 fps=5 worst_frame=264ms
+[    60.3s] NYX heads to wall #622 (The Yards STREET) for a TAG, 2 waypoints
+[    90.2s] STATUS pos=(29,0.0,-74) fame=0 money=100 cans=12 posters=6 stickers=20 heat=0 works_up=0 fps=4 worst_frame=318ms
+[   100.8s] PAINTED JUNO THROW-UP on wall #1143 (The Docks ALLEY) fame +30 :: Juno put a THROW-UP up in The Docks (ALLEY) +30 fame
+[   102.6s] PAINTED PALE TAG on wall #870 (The Yards ALLEY) fame +8 :: Pale put a TAG up in The Yards (ALLEY) +8 fame
+[   111.5s] PAINTED VEX TAG on wall #945 (The Docks STREET) fame +11 :: Vex put a TAG up in The Docks (STREET) +11 fame
+[   119.7s] PAINTED NYX TAG on wall #622 (The Yards STREET) fame +10 :: Nyx put a TAG up in The Yards (STREET) +10 fame
+[   120.4s] STATUS pos=(59,0.0,-104) fame=0 money=100 cans=12 posters=6 stickers=20 heat=0 works_up=4 fps=5 worst_frame=229ms
+[   122.6s] PALE heads to wall #281 (The Yards STREET) for a TAG, 4 waypoints
+[   126.1s] JUNO heads to wall #597 (The Yards ALLEY) for a TAG, 1 waypoints
+[   128.3s] VEX heads to wall #622 (The Yards STREET) for a TAG, 3 waypoints
+[   130.1s] NYX heads to wall #945 (The Docks STREET) for a TAG, 3 waypoints
+[   132.7s] PAINTED ROOK TAG on wall #1615 (The Docks STREET) fame +11 :: Rook put a TAG up in The Docks (STREET) +11 fame
+[   147.0s] PAINTED MIRA THROW-UP on wall #1500 (The Docks STREET) fame +38 :: Mira put a THROW-UP up in The Docks (STREET) +38 fame
+[   150.5s] STATUS pos=(87,0.0,-119) fame=0 money=100 cans=12 posters=6 stickers=20 heat=0 works_up=6 fps=5 worst_frame=232ms
+[   152.2s] ROOK heads to wall #1143 (The Docks ALLEY) for a THROW-UP, 2 waypoints
+[   159.4s] MIRA heads to wall #425 (Uptown STREET) for a TAG, 5 waypoints
+[   171.0s] PAINTED ACE TAG on wall #1008 (Downtown ALLEY) fame +12 :: You put a TAG up in Downtown (ALLEY) +12 fame
+[   171.0s] FEED You put a TAG up in Downtown (ALLEY) +12 fame
+[   180.6s] STATUS pos=(76,0.0,-128) fame=12 money=100 cans=11 posters=6 stickers=20 heat=0 works_up=7 fps=4 worst_frame=675ms
+[   197.7s] ACE heads to wall #1353 (Downtown STREET) for a TAG, 4 waypoints
+[   203.7s] PAINTED SL8 THROW-UP on wall #1606 (The Yards STREET) fame +35 :: Slate put a THROW-UP up in The Yards (STREET) +35 fame
+[   210.7s] STATUS pos=(90,0.0,-123) fame=12 money=100 cans=11 posters=6 stickers=20 heat=0 works_up=8 fps=4 worst_frame=312ms
+[   215.0s] PAINTED VEX TAG on wall #622 (The Yards STREET) fame +10 :: Vex put a TAG up in The Yards (STREET) +10 fame
+[   215.7s] PAINTED JUNO TAG on wall #597 (The Yards ALLEY) fame +8 :: Juno put a TAG up in The Yards (ALLEY) +8 fame
+[   217.7s] PAINTED NYX TAG on wall #945 (The Docks STREET) fame +11 :: Nyx put a TAG up in The Docks (STREET) +11 fame - CROSSED OUT player 2 - beef started
+[   217.7s] FEED Nyx put a TAG up in The Docks (STREET) +11 fame - CROSSED OUT player 2 - beef started
+[   222.1s] SL8 heads to wall #1143 (The Docks ALLEY) for a THROW-UP, 6 waypoints
+[   224.8s] JUNO heads to wall #987 (The Docks ALLEY) for a PIECE, 4 waypoints
+[   235.8s] VEX heads to wall #597 (The Yards ALLEY) for a THROW-UP, 2 waypoints
+[   239.7s] NYX heads to wall #347 (The Yards STREET) for a THROW-UP, 2 waypoints
+[   240.7s] STATUS pos=(125,0.0,-105) fame=12 money=100 cans=11 posters=6 stickers=20 heat=0 works_up=11 fps=5 worst_frame=225ms
+[   251.0s] PAINTED ROOK THROW-UP on wall #1143 (The Docks ALLEY) fame +41 :: Rook put a THROW-UP up in The Docks (ALLEY) +41 fame - went over player 5 legit
+[   251.0s] FEED Rook put a THROW-UP up in The Docks (ALLEY) +41 fame - went over player 5 legit
+[   264.7s] PAINTED PALE TAG on wall #281 (The Yards STREET) fame +10 :: Pale put a TAG up in The Yards (STREET) +10 fame
+[   268.6s] PAINTED ACE TAG on wall #1353 (Downtown STREET) fame +15 :: You put a TAG up in Downtown (STREET) +15 fame
+[   268.6s] FEED You put a TAG up in Downtown (STREET) +15 fame
+[   270.8s] STATUS pos=(152,0.0,-116) fame=27 money=100 cans=10 posters=6 stickers=20 heat=8 works_up=13 fps=5 worst_frame=237ms
+[   272.6s] ROOK heads to wall #1606 (The Yards STREET) for a THROW-UP, 6 waypoints
+[   292.2s] ACE heads to wall #945 (The Docks STREET) for a TAG, 5 waypoints
+[   294.0s] PAINTED VEX THROW-UP on wall #597 (The Yards ALLEY) fame +32 :: Vex put a THROW-UP up in The Yards (ALLEY) +32 fame - went over player 5 legit
+[   294.0s] FEED Vex put a THROW-UP up in The Yards (ALLEY) +32 fame - went over player 5 legit
+[   295.8s] PALE heads to wall #338 (The Yards STREET) for a POSTER, 2 waypoints
+[   300.9s] STATUS pos=(152,0.0,-104) fame=27 money=100 cans=10 posters=6 stickers=20 heat=0 works_up=13 fps=5 worst_frame=267ms
+[   317.4s] VEX heads to wall #1184 (The Docks STREET) for a THROW-UP, 2 waypoints
+[   331.0s] STATUS pos=(151,0.0,-62) fame=27 money=100 cans=10 posters=6 stickers=20 heat=0 works_up=13 fps=5 worst_frame=255ms
+[   338.9s] PAINTED PALE POSTER on wall #338 (The Yards STREET) fame +18 :: Pale put a POSTER up in The Yards (STREET) +18 fame
+[   355.2s] PALE heads to wall #203 (The Yards STREET) for a TAG, 3 waypoints
+[   361.2s] STATUS pos=(133,0.0,-34) fame=27 money=100 cans=10 posters=6 stickers=20 heat=0 works_up=14 fps=5 worst_frame=230ms
+[   363.7s] PAINTED NYX THROW-UP on wall #347 (The Yards STREET) fame +35 :: Nyx put a THROW-UP up in The Yards (STREET) +35 fame
+[   371.6s] NYX heads to wall #1353 (Downtown STREET) for a THROW-UP, 8 waypoints
+[   376.3s] PAINTED MIRA TAG on wall #425 (Uptown STREET) fame +12 :: Mira put a TAG up in Uptown (STREET) +12 fame
+[   391.2s] STATUS pos=(101,0.0,-13) fame=27 money=100 cans=10 posters=6 stickers=20 heat=0 works_up=16 fps=5 worst_frame=242ms
+[   394.6s] MIRA heads to wall #1508 (The Docks ALLEY) for a TAG, 9 waypoints
+[   404.7s] PAINTED JUNO PIECE on wall #987 (The Docks ALLEY) fame +105 :: Juno put a PIECE up in The Docks (ALLEY) +105 fame
+[   404.7s] FEED Juno put a PIECE up in The Docks (ALLEY) +105 fame
+[   409.0s] PAINTED SL8 THROW-UP on wall #1143 (The Docks ALLEY) fame +49 :: Slate put a THROW-UP up in The Docks (ALLEY) +49 fame - went over player 6 legit
+[   409.0s] FEED Slate put a THROW-UP up in The Docks (ALLEY) +49 fame - went over player 6 legit
+[   415.5s] JUNO heads to wall #997 (Downtown STREET) for a TAG, 6 waypoints
+[   418.6s] PAINTED VEX THROW-UP on wall #1184 (The Docks STREET) fame +38 :: Vex put a THROW-UP up in The Docks (STREET) +38 fame
+[   421.3s] STATUS pos=(87,0.0,22) fame=27 money=100 cans=10 posters=6 stickers=20 heat=0 works_up=18 fps=4 worst_frame=260ms
+[   432.7s] SL8 heads to wall #622 (The Yards STREET) for a TAG, 2 waypoints
+[   437.2s] VEX heads to wall #1008 (Downtown ALLEY) for a THROW-UP, 3 waypoints
+[   451.4s] STATUS pos=(52,0.0,37) fame=27 money=100 cans=10 posters=6 stickers=20 heat=0 works_up=18 fps=5 worst_frame=263ms
+[   461.6s] PAINTED PALE TAG on wall #203 (The Yards STREET) fame +10 :: Pale put a TAG up in The Yards (STREET) +10 fame
+[   469.6s] PAINTED ROOK THROW-UP on wall #1606 (The Yards STREET) fame +55 :: Rook put a THROW-UP up in The Yards (STREET) +55 fame - went over player 4 legit
+[   469.6s] FEED Rook put a THROW-UP up in The Yards (STREET) +55 fame - went over player 4 legit
+[   481.6s] STATUS pos=(35,0.0,69) fame=27 money=100 cans=10 posters=6 stickers=20 heat=0 works_up=19 fps=5 worst_frame=236ms
+[   484.3s] PALE heads to wall #90 (Uptown ALLEY) for a PIECE, 3 waypoints
+[   495.1s] ROOK heads to wall #870 (The Yards ALLEY) for a THROW-UP, 5 waypoints
+[   511.8s] STATUS pos=(26,0.0,111) fame=27 money=100 cans=10 posters=6 stickers=20 heat=0 works_up=19 fps=5 worst_frame=218ms
+[   517.0s] PAINTED SL8 TAG on wall #622 (The Yards STREET) fame +10 :: Slate put a TAG up in The Yards (STREET) +10 fame - CROSSED OUT player 2 - beef started
+[   517.0s] FEED Slate put a TAG up in The Yards (STREET) +10 fame - CROSSED OUT player 2 - beef started
+[   519.2s] PAINTED ACE TAG on wall #945 (The Docks STREET) fame +11 :: You put a TAG up in The Docks (STREET) +11 fame
+[   519.2s] FEED You put a TAG up in The Docks (STREET) +11 fame
+[   519.2s] FEED CH 1: FIRST TAG complete. +$120, +8 cans.
+[   519.2s] FEED CH 2: THROWIE SEASON - paint 5 throw-ups (2) [0/5]
+[   537.0s] ACE heads to wall #1615 (The Docks STREET) for a THROW-UP, 1 waypoints
+[   539.6s] SL8 heads to wall #439 (Uptown STREET) for a THROW-UP, 1 waypoints
+[   541.9s] STATUS pos=(25,0.0,110) fame=38 money=220 cans=17 posters=6 stickers=20 heat=0 works_up=21 fps=4 worst_frame=252ms
+[   568.9s] PAINTED ACE THROW-UP on wall #1615 (The Docks STREET) fame +44 :: You put a THROW-UP up in The Docks (STREET) +44 fame - went over player 6 legit
+[   568.9s] FEED You put a THROW-UP up in The Docks (STREET) +44 fame - went over player 6 legit
+[   572.0s] STATUS pos=(28,0.0,95) fame=82 money=220 cans=15 posters=6 stickers=20 heat=7 works_up=21 fps=5 worst_frame=261ms
+[   578.4s] ACE heads to wall #155 (Uptown STREET) for a TAG, 4 waypoints
+[   600.1s] STATUS pos=(0,0.0,90) fame=82 money=220 cans=15 posters=6 stickers=20 heat=0 works_up=21 fps=5 worst_frame=234ms
+[   600.1s] TEST RUN FINISHED

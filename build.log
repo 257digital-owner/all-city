@@ -1,0 +1,88 @@
+    Updating crates.io index
+     Locking 498 packages to highest compatible versions
+      Adding bevy v0.16.1 (available: v0.20.1)
+ Downloading crates ...
+  Downloaded pxfm v0.2.3
+  Downloaded thiserror v2.0.24
+  Downloaded thiserror-impl v2.0.24
+   Compiling thiserror v2.0.24
+   Compiling thiserror-impl v2.0.24
+   Compiling pxfm v0.2.3
+   Compiling moxcms v0.8.2
+   Compiling bevy_reflect v0.16.1
+   Compiling naga v24.0.0
+   Compiling image v0.25.10
+   Compiling bevy_ecs v0.16.1
+   Compiling bevy_math v0.16.1
+   Compiling wgpu-hal v24.0.4
+   Compiling bevy_app v0.16.1
+   Compiling bevy_asset v0.16.1
+   Compiling bevy_log v0.16.1
+   Compiling bevy_input v0.16.1
+   Compiling bevy_color v0.16.2
+   Compiling bevy_image v0.16.1
+   Compiling bevy_window v0.16.1
+   Compiling bevy_transform v0.16.1
+   Compiling bevy_time v0.16.1
+   Compiling wgpu-core v24.0.5
+   Compiling wgpu v24.0.5
+   Compiling bevy_diagnostic v0.16.1
+   Compiling bevy_mesh v0.16.1
+   Compiling naga_oil v0.17.1
+   Compiling bevy_render v0.16.1
+   Compiling bevy_a11y v0.16.1
+   Compiling bevy_input_focus v0.16.1
+   Compiling bevy_winit v0.16.1
+   Compiling bevy_gilrs v0.16.1
+   Compiling bevy_core_pipeline v0.16.1
+   Compiling bevy_picking v0.16.1
+   Compiling bevy_animation v0.16.1
+   Compiling bevy_sprite v0.16.1
+   Compiling bevy_pbr v0.16.1
+   Compiling bevy_text v0.16.1
+   Compiling bevy_scene v0.16.1
+   Compiling bevy_gltf v0.16.1
+   Compiling bevy_ui v0.16.1
+   Compiling bevy_gizmos v0.16.1
+   Compiling bevy_audio v0.16.1
+   Compiling bevy_state v0.16.1
+   Compiling bevy_internal v0.16.1
+   Compiling bevy v0.16.1
+   Compiling all_city_graffiti v0.1.0 (/home/runner/work/all-city/all-city)
+warning: falling back to `f32` as the trait bound `f32: From<f64>` is not satisfied
+   --> src/main.rs:106:26
+    |
+106 |             resolution: (1280.0, 720.0).into(),
+    |                          ^^^^^^ help: explicitly specify the type as `f32`: `1280.0_f32`
+    |
+    = warning: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!
+    = note: for more information, see issue #154024 <https://github.com/rust-lang/rust/issues/154024>
+    = note: `#[warn(float_literal_f32_fallback)]` (part of `#[warn(future_incompatible)]`) on by default
+
+warning: field `wall_id` is never read
+   --> src/types.rs:345:9
+    |
+342 |     Painted {
+    |     ------- field in this variant
+...
+345 |         wall_id: u32,
+    |         ^^^^^^^
+    |
+    = note: `GameEvent` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: fields `attacker_kind` and `victim_kind` are never read
+   --> src/types.rs:352:9
+    |
+349 |     WentOver {
+    |     -------- fields in this variant
+...
+352 |         attacker_kind: GraffitiKind,
+    |         ^^^^^^^^^^^^^
+353 |         victim_kind: GraffitiKind,
+    |         ^^^^^^^^^^^
+    |
+    = note: `GameEvent` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: `all_city_graffiti` (bin "all_city_graffiti") generated 3 warnings (run `cargo fix --bin "all_city_graffiti" -p all_city_graffiti` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 6m 09s

@@ -1,0 +1,115 @@
+[2m2026-12-23T16:22:02.036947Z[0m [32m INFO[0m [2mbevy_diagnostic::system_information_diagnostics_plugin::internal[0m[2m:[0m SystemInfo { os: "Linux (Ubuntu 26.04)", kernel: "7.0.0-1024-azure", cpu: "INTEL(R) XEON(R) PLATINUM 8573C", core_count: "2", memory: "15.6 GiB" }
+[2m2026-12-23T16:22:02.039212Z[0m [33m WARN[0m [2mwinit::platform_impl::linux::x11::xdisplay[0m[2m:[0m error setting XSETTINGS; Xft options won't reload automatically
+[2m2026-12-23T16:22:02.081521Z[0m [32m INFO[0m [2mbevy_render::renderer[0m[2m:[0m AdapterInfo { name: "llvmpipe (LLVM 22.1.2, 256 bits)", vendor: 65541, device: 0, device_type: Cpu, driver: "llvmpipe", driver_info: "Mesa 26.2.4-1ubuntu1~26.04.1 (LLVM 22.1.2)", backend: Vulkan }
+[2m2026-12-23T16:22:02.081547Z[0m [33m WARN[0m [2mbevy_render::renderer[0m[2m:[0m The selected adapter is using a driver that only supports software rendering. This is likely to be very slow. See https://bevyengine.org/learn/errors/b0006/
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+[2m2026-12-23T16:22:02.149004Z[0m [33m WARN[0m [2mbevy_audio::audio_output[0m[2m:[0m No audio device found.
+[2m2026-12-23T16:22:02.163114Z[0m [32m INFO[0m [2mbevy_render::batching::gpu_preprocessing[0m[2m:[0m GPU preprocessing is fully supported on this device.
+[2m2026-12-23T16:22:02.166272Z[0m [33m WARN[0m [2mwinit::platform_impl::linux::x11::util::randr[0m[2m:[0m XRandR reported that the display's 0mm in size, which is certifiably insane
+[2m2026-12-23T16:22:02.166320Z[0m [32m INFO[0m [2mbevy_winit::system[0m[2m:[0m Creating new window ALL CITY - Graffiti Wars (0v1)
+[2m2026-12-23T16:22:02.166359Z[0m [32m INFO[0m [2mwinit::platform_impl::linux::x11::window[0m[2m:[0m Guessed window scale factor: 1
+[2m2026-12-23T16:22:02.275369Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [     0.0s] AUTO PLAY ON writer=1 platform=linux/x86_64 (street and alley walls only)
+[2m2026-12-23T16:22:02.275458Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [     0.0s] FEED Auto play on. P or AUTO to take back control.
+[2m2026-12-23T16:22:02.331233Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [     0.0s] STATUS pos=(0,0.0,16) fame=0 money=100 cans=12 posters=6 stickers=20 heat=0 works_up=0 fps=17 worst_frame=57ms
+[2m2026-12-23T16:22:05.875541Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [     3.5s] ACE heads to wall #1008 (Downtown ALLEY) for a TAG, 7 waypoints
+[2m2026-12-23T16:22:14.125941Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [    11.8s] VEX heads to wall #945 (The Docks STREET) for a TAG, 3 waypoints
+[2m2026-12-23T16:22:24.161761Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [    21.8s] MIRA heads to wall #1500 (The Docks STREET) for a THROW-UP, 3 waypoints
+[2m2026-12-23T16:22:32.384757Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [    30.1s] STATUS pos=(5,0.0,-8) fame=0 money=100 cans=12 posters=6 stickers=20 heat=0 works_up=0 fps=3 worst_frame=425ms
+[2m2026-12-23T16:22:33.398613Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [    31.1s] SL8 heads to wall #1606 (The Yards STREET) for a THROW-UP, 5 waypoints
+[2m2026-12-23T16:22:41.317072Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [    39.0s] JUNO heads to wall #1143 (The Docks ALLEY) for a THROW-UP, 1 waypoints
+[2m2026-12-23T16:22:48.777377Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [    46.5s] ROOK heads to wall #1615 (The Docks STREET) for a TAG, 3 waypoints
+[2m2026-12-23T16:22:55.442218Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [    53.1s] PALE heads to wall #870 (The Yards ALLEY) for a TAG, 1 waypoints
+[2m2026-12-23T16:23:02.442384Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [    60.1s] STATUS pos=(23,0.0,-42) fame=0 money=100 cans=12 posters=6 stickers=20 heat=0 works_up=0 fps=5 worst_frame=264ms
+[2m2026-12-23T16:23:02.666457Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [    60.3s] NYX heads to wall #622 (The Yards STREET) for a TAG, 2 waypoints
+[2m2026-12-23T16:23:32.493948Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [    90.2s] STATUS pos=(29,0.0,-74) fame=0 money=100 cans=12 posters=6 stickers=20 heat=0 works_up=0 fps=4 worst_frame=318ms
+[2m2026-12-23T16:23:43.145823Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   100.8s] PAINTED JUNO THROW-UP on wall #1143 (The Docks ALLEY) fame +30 :: Juno put a THROW-UP up in The Docks (ALLEY) +30 fame
+[2m2026-12-23T16:23:44.898437Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   102.6s] PAINTED PALE TAG on wall #870 (The Yards ALLEY) fame +8 :: Pale put a TAG up in The Yards (ALLEY) +8 fame
+[2m2026-12-23T16:23:53.832848Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   111.5s] PAINTED VEX TAG on wall #945 (The Docks STREET) fame +11 :: Vex put a TAG up in The Docks (STREET) +11 fame
+[2m2026-12-23T16:24:02.062475Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   119.7s] PAINTED NYX TAG on wall #622 (The Yards STREET) fame +10 :: Nyx put a TAG up in The Yards (STREET) +10 fame
+[2m2026-12-23T16:24:02.710401Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   120.4s] STATUS pos=(59,0.0,-104) fame=0 money=100 cans=12 posters=6 stickers=20 heat=0 works_up=4 fps=5 worst_frame=229ms
+[2m2026-12-23T16:24:04.909386Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   122.6s] PALE heads to wall #281 (The Yards STREET) for a TAG, 4 waypoints
+[2m2026-12-23T16:24:08.422301Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   126.1s] JUNO heads to wall #597 (The Yards ALLEY) for a TAG, 1 waypoints
+[2m2026-12-23T16:24:10.600723Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   128.3s] VEX heads to wall #622 (The Yards STREET) for a TAG, 3 waypoints
+[2m2026-12-23T16:24:12.397004Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   130.1s] NYX heads to wall #945 (The Docks STREET) for a TAG, 3 waypoints
+[2m2026-12-23T16:24:15.022967Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   132.7s] PAINTED ROOK TAG on wall #1615 (The Docks STREET) fame +11 :: Rook put a TAG up in The Docks (STREET) +11 fame
+[2m2026-12-23T16:24:29.362039Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   147.0s] PAINTED MIRA THROW-UP on wall #1500 (The Docks STREET) fame +38 :: Mira put a THROW-UP up in The Docks (STREET) +38 fame
+[2m2026-12-23T16:24:32.797322Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   150.5s] STATUS pos=(87,0.0,-119) fame=0 money=100 cans=12 posters=6 stickers=20 heat=0 works_up=6 fps=5 worst_frame=232ms
+[2m2026-12-23T16:24:34.514870Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   152.2s] ROOK heads to wall #1143 (The Docks ALLEY) for a THROW-UP, 2 waypoints
+[2m2026-12-23T16:24:41.696489Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   159.4s] MIRA heads to wall #425 (Uptown STREET) for a TAG, 5 waypoints
+[2m2026-12-23T16:24:53.288001Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   171.0s] PAINTED ACE TAG on wall #1008 (Downtown ALLEY) fame +12 :: You put a TAG up in Downtown (ALLEY) +12 fame
+[2m2026-12-23T16:24:53.288103Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   171.0s] FEED You put a TAG up in Downtown (ALLEY) +12 fame
+[2m2026-12-23T16:25:02.965887Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   180.6s] STATUS pos=(76,0.0,-128) fame=12 money=100 cans=11 posters=6 stickers=20 heat=0 works_up=7 fps=4 worst_frame=675ms
+[2m2026-12-23T16:25:20.022642Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   197.7s] ACE heads to wall #1353 (Downtown STREET) for a TAG, 4 waypoints
+[2m2026-12-23T16:25:25.979730Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   203.7s] PAINTED SL8 THROW-UP on wall #1606 (The Yards STREET) fame +35 :: Slate put a THROW-UP up in The Yards (STREET) +35 fame
+[2m2026-12-23T16:25:33.001662Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   210.7s] STATUS pos=(90,0.0,-123) fame=12 money=100 cans=11 posters=6 stickers=20 heat=0 works_up=8 fps=4 worst_frame=312ms
+[2m2026-12-23T16:25:37.324123Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   215.0s] PAINTED VEX TAG on wall #622 (The Yards STREET) fame +10 :: Vex put a TAG up in The Yards (STREET) +10 fame
+[2m2026-12-23T16:25:38.042898Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   215.7s] PAINTED JUNO TAG on wall #597 (The Yards ALLEY) fame +8 :: Juno put a TAG up in The Yards (ALLEY) +8 fame
+[2m2026-12-23T16:25:40.027547Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   217.7s] PAINTED NYX TAG on wall #945 (The Docks STREET) fame +11 :: Nyx put a TAG up in The Docks (STREET) +11 fame - CROSSED OUT player 2 - beef started
+[2m2026-12-23T16:25:40.027639Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   217.7s] FEED Nyx put a TAG up in The Docks (STREET) +11 fame - CROSSED OUT player 2 - beef started
+[2m2026-12-23T16:25:44.433187Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   222.1s] SL8 heads to wall #1143 (The Docks ALLEY) for a THROW-UP, 6 waypoints
+[2m2026-12-23T16:25:47.104765Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   224.8s] JUNO heads to wall #987 (The Docks ALLEY) for a PIECE, 4 waypoints
+[2m2026-12-23T16:25:58.125409Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   235.8s] VEX heads to wall #597 (The Yards ALLEY) for a THROW-UP, 2 waypoints
+[2m2026-12-23T16:26:02.040166Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   239.7s] NYX heads to wall #347 (The Yards STREET) for a THROW-UP, 2 waypoints
+[2m2026-12-23T16:26:03.018963Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   240.7s] STATUS pos=(125,0.0,-105) fame=12 money=100 cans=11 posters=6 stickers=20 heat=0 works_up=11 fps=5 worst_frame=225ms
+[2m2026-12-23T16:26:13.312929Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   251.0s] PAINTED ROOK THROW-UP on wall #1143 (The Docks ALLEY) fame +41 :: Rook put a THROW-UP up in The Docks (ALLEY) +41 fame - went over player 5 legit
+[2m2026-12-23T16:26:13.313010Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   251.0s] FEED Rook put a THROW-UP up in The Docks (ALLEY) +41 fame - went over player 5 legit
+[2m2026-12-23T16:26:27.026087Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   264.7s] PAINTED PALE TAG on wall #281 (The Yards STREET) fame +10 :: Pale put a TAG up in The Yards (STREET) +10 fame
+[2m2026-12-23T16:26:30.879531Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   268.6s] PAINTED ACE TAG on wall #1353 (Downtown STREET) fame +15 :: You put a TAG up in Downtown (STREET) +15 fame
+[2m2026-12-23T16:26:30.879622Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   268.6s] FEED You put a TAG up in Downtown (STREET) +15 fame
+[2m2026-12-23T16:26:33.131969Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   270.8s] STATUS pos=(152,0.0,-116) fame=27 money=100 cans=10 posters=6 stickers=20 heat=8 works_up=13 fps=5 worst_frame=237ms
+[2m2026-12-23T16:26:34.934446Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   272.6s] ROOK heads to wall #1606 (The Yards STREET) for a THROW-UP, 6 waypoints
+[2m2026-12-23T16:26:54.558717Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   292.2s] ACE heads to wall #945 (The Docks STREET) for a TAG, 5 waypoints
+[2m2026-12-23T16:26:56.325482Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   294.0s] PAINTED VEX THROW-UP on wall #597 (The Yards ALLEY) fame +32 :: Vex put a THROW-UP up in The Yards (ALLEY) +32 fame - went over player 5 legit
+[2m2026-12-23T16:26:56.325580Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   294.0s] FEED Vex put a THROW-UP up in The Yards (ALLEY) +32 fame - went over player 5 legit
+[2m2026-12-23T16:26:58.153942Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   295.8s] PALE heads to wall #338 (The Yards STREET) for a POSTER, 2 waypoints
+[2m2026-12-23T16:27:03.232077Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   300.9s] STATUS pos=(152,0.0,-104) fame=27 money=100 cans=10 posters=6 stickers=20 heat=0 works_up=13 fps=5 worst_frame=267ms
+[2m2026-12-23T16:27:19.703535Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   317.4s] VEX heads to wall #1184 (The Docks STREET) for a THROW-UP, 2 waypoints
+[2m2026-12-23T16:27:33.299636Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   331.0s] STATUS pos=(151,0.0,-62) fame=27 money=100 cans=10 posters=6 stickers=20 heat=0 works_up=13 fps=5 worst_frame=255ms
+[2m2026-12-23T16:27:41.211549Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   338.9s] PAINTED PALE POSTER on wall #338 (The Yards STREET) fame +18 :: Pale put a POSTER up in The Yards (STREET) +18 fame
+[2m2026-12-23T16:27:57.482773Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   355.2s] PALE heads to wall #203 (The Yards STREET) for a TAG, 3 waypoints
+[2m2026-12-23T16:28:03.479004Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   361.2s] STATUS pos=(133,0.0,-34) fame=27 money=100 cans=10 posters=6 stickers=20 heat=0 works_up=14 fps=5 worst_frame=230ms
+[2m2026-12-23T16:28:05.977541Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   363.7s] PAINTED NYX THROW-UP on wall #347 (The Yards STREET) fame +35 :: Nyx put a THROW-UP up in The Yards (STREET) +35 fame
+[2m2026-12-23T16:28:13.951586Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   371.6s] NYX heads to wall #1353 (Downtown STREET) for a THROW-UP, 8 waypoints
+[2m2026-12-23T16:28:18.576989Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   376.3s] PAINTED MIRA TAG on wall #425 (Uptown STREET) fame +12 :: Mira put a TAG up in Uptown (STREET) +12 fame
+[2m2026-12-23T16:28:33.496210Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   391.2s] STATUS pos=(101,0.0,-13) fame=27 money=100 cans=10 posters=6 stickers=20 heat=0 works_up=16 fps=5 worst_frame=242ms
+[2m2026-12-23T16:28:36.980596Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   394.6s] MIRA heads to wall #1508 (The Docks ALLEY) for a TAG, 9 waypoints
+[2m2026-12-23T16:28:47.067655Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   404.7s] PAINTED JUNO PIECE on wall #987 (The Docks ALLEY) fame +105 :: Juno put a PIECE up in The Docks (ALLEY) +105 fame
+[2m2026-12-23T16:28:47.067747Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   404.7s] FEED Juno put a PIECE up in The Docks (ALLEY) +105 fame
+[2m2026-12-23T16:28:51.352241Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   409.0s] PAINTED SL8 THROW-UP on wall #1143 (The Docks ALLEY) fame +49 :: Slate put a THROW-UP up in The Docks (ALLEY) +49 fame - went over player 6 legit
+[2m2026-12-23T16:28:51.352334Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   409.0s] FEED Slate put a THROW-UP up in The Docks (ALLEY) +49 fame - went over player 6 legit
+[2m2026-12-23T16:28:57.873006Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   415.5s] JUNO heads to wall #997 (Downtown STREET) for a TAG, 6 waypoints
+[2m2026-12-23T16:29:00.902182Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   418.6s] PAINTED VEX THROW-UP on wall #1184 (The Docks STREET) fame +38 :: Vex put a THROW-UP up in The Docks (STREET) +38 fame
+[2m2026-12-23T16:29:03.648842Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   421.3s] STATUS pos=(87,0.0,22) fame=27 money=100 cans=10 posters=6 stickers=20 heat=0 works_up=18 fps=4 worst_frame=260ms
+[2m2026-12-23T16:29:15.046633Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   432.7s] SL8 heads to wall #622 (The Yards STREET) for a TAG, 2 waypoints
+[2m2026-12-23T16:29:19.501206Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   437.2s] VEX heads to wall #1008 (Downtown ALLEY) for a THROW-UP, 3 waypoints
+[2m2026-12-23T16:29:33.768114Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   451.4s] STATUS pos=(52,0.0,37) fame=27 money=100 cans=10 posters=6 stickers=20 heat=0 works_up=18 fps=5 worst_frame=263ms
+[2m2026-12-23T16:29:43.968287Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   461.6s] PAINTED PALE TAG on wall #203 (The Yards STREET) fame +10 :: Pale put a TAG up in The Yards (STREET) +10 fame
+[2m2026-12-23T16:29:51.915376Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   469.6s] PAINTED ROOK THROW-UP on wall #1606 (The Yards STREET) fame +55 :: Rook put a THROW-UP up in The Yards (STREET) +55 fame - went over player 4 legit
+[2m2026-12-23T16:29:51.915440Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   469.6s] FEED Rook put a THROW-UP up in The Yards (STREET) +55 fame - went over player 4 legit
+[2m2026-12-23T16:30:03.960189Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   481.6s] STATUS pos=(35,0.0,69) fame=27 money=100 cans=10 posters=6 stickers=20 heat=0 works_up=19 fps=5 worst_frame=236ms
+[2m2026-12-23T16:30:06.591695Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   484.3s] PALE heads to wall #90 (Uptown ALLEY) for a PIECE, 3 waypoints
+[2m2026-12-23T16:30:17.427736Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   495.1s] ROOK heads to wall #870 (The Yards ALLEY) for a THROW-UP, 5 waypoints
+[2m2026-12-23T16:30:34.158157Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   511.8s] STATUS pos=(26,0.0,111) fame=27 money=100 cans=10 posters=6 stickers=20 heat=0 works_up=19 fps=5 worst_frame=218ms
+[2m2026-12-23T16:30:39.296414Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   517.0s] PAINTED SL8 TAG on wall #622 (The Yards STREET) fame +10 :: Slate put a TAG up in The Yards (STREET) +10 fame - CROSSED OUT player 2 - beef started
+[2m2026-12-23T16:30:39.296485Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   517.0s] FEED Slate put a TAG up in The Yards (STREET) +10 fame - CROSSED OUT player 2 - beef started
+[2m2026-12-23T16:30:41.536602Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   519.2s] PAINTED ACE TAG on wall #945 (The Docks STREET) fame +11 :: You put a TAG up in The Docks (STREET) +11 fame
+[2m2026-12-23T16:30:41.536669Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   519.2s] FEED You put a TAG up in The Docks (STREET) +11 fame
+[2m2026-12-23T16:30:41.537465Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   519.2s] FEED CH 1: FIRST TAG complete. +$120, +8 cans.
+[2m2026-12-23T16:30:41.537495Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   519.2s] FEED CH 2: THROWIE SEASON - paint 5 throw-ups (2) [0/5]
+[2m2026-12-23T16:30:59.288275Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   537.0s] ACE heads to wall #1615 (The Docks STREET) for a THROW-UP, 1 waypoints
+[2m2026-12-23T16:31:01.945283Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   539.6s] SL8 heads to wall #439 (Uptown STREET) for a THROW-UP, 1 waypoints
+[2m2026-12-23T16:31:04.180705Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   541.9s] STATUS pos=(25,0.0,110) fame=38 money=220 cans=17 posters=6 stickers=20 heat=0 works_up=21 fps=4 worst_frame=252ms
+[2m2026-12-23T16:31:31.261748Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   568.9s] PAINTED ACE THROW-UP on wall #1615 (The Docks STREET) fame +44 :: You put a THROW-UP up in The Docks (STREET) +44 fame - went over player 6 legit
+[2m2026-12-23T16:31:31.261814Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   568.9s] FEED You put a THROW-UP up in The Docks (STREET) +44 fame - went over player 6 legit
+[2m2026-12-23T16:31:34.363718Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   572.0s] STATUS pos=(28,0.0,95) fame=82 money=220 cans=15 posters=6 stickers=20 heat=7 works_up=21 fps=5 worst_frame=261ms
+[2m2026-12-23T16:31:40.753405Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   578.4s] ACE heads to wall #155 (Uptown STREET) for a TAG, 4 waypoints
+[2m2026-12-23T16:32:02.437053Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   600.1s] STATUS pos=(0,0.0,90) fame=82 money=220 cans=15 posters=6 stickers=20 heat=0 works_up=21 fps=5 worst_frame=234ms
+[2m2026-12-23T16:32:02.437121Z[0m [32m INFO[0m [2mall_city_graffiti::autoplay[0m[2m:[0m BOTLOG [   600.1s] TEST RUN FINISHED
+exit code 0
