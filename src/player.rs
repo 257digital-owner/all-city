@@ -334,7 +334,9 @@ pub fn camera_follow(
                 pos.y = b.max.y + 0.6;
             }
         }
-        cam.translation = pos;
-        cam.look_at(player.translation + Vec3::new(0.0, 1.7, 0.0), Vec3::Y);
+        // look over the right shoulder, so you can see what you are painting
+        let shoulder = Vec3::new(rig.yaw.cos(), 0.0, -rig.yaw.sin()) * 1.8;
+        cam.translation = pos + shoulder;
+        cam.look_at(player.translation + shoulder + Vec3::new(0.0, 1.7, 0.0), Vec3::Y);
     }
 }

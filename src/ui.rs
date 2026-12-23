@@ -19,7 +19,7 @@ pub enum Hud {
 pub fn spawn_hud(commands: &mut Commands) {
     let px = Val::Px;
     let panels = [
-        (Hud::Stats, Node { left: px(10.0), top: px(10.0), max_width: px(460.0), ..default() }, 16.0),
+        (Hud::Stats, Node { left: px(10.0), top: px(10.0), max_width: px(560.0), ..default() }, 16.0),
         (Hud::Board, Node { right: px(10.0), top: px(10.0), ..default() }, 15.0),
         (Hud::Feed, Node { left: px(10.0), bottom: px(10.0), max_width: px(430.0), ..default() }, 14.0),
         (Hud::Action, Node { left: Val::Percent(36.0), bottom: px(110.0), max_width: px(420.0), ..default() }, 17.0),
