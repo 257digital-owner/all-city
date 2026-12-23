@@ -12,7 +12,8 @@ const HOST: usize = 2;
 const ADDRESS: usize = 3;
 const JOIN: usize = 4;
 const QUIT: usize = 5;
-const ROWS: usize = 6;
+/// a browser cannot open network sockets, so it only gets the first two rows
+const ROWS: usize = if cfg!(target_arch = "wasm32") { 2 } else { 6 };
 
 #[derive(Resource)]
 pub struct Menu {
@@ -192,7 +193,11 @@ pub fn update(
     }
     for mut text in &mut message {
         **text = if menu.message.is_empty() {
-            "Arrows and Enter, or click. To join, type the host's address.".into()
+            if cfg!(target_arch = "wasm32") {
+                "Tap or click Play. Online play is in the computer download.".into()
+            } else {
+                "Arrows and Enter, or click. To join, type the host's address.".into()
+            }
         } else {
             menu.message.clone()
         };

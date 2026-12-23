@@ -1,5 +1,8 @@
 # ALL CITY - Graffiti Wars
 
+**Play on a phone:** https://257digital-owner.github.io/all-city/ (turn it sideways). Solo against bots; online play needs the computer builds.
+
+
 8-player open-world graffiti game. Rust + Bevy 0.16 (pinned).
 
 ## Run

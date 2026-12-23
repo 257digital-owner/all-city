@@ -855,26 +855,40 @@ pub struct ArtCache {
     ready: HashMap<ArtKey, Handle<StandardMaterial>>,
     jobs: Sender<Job>,
     finished: Mutex<Receiver<Finished>>,
+    /// browsers give us no second thread, so the game draws these itself
+    #[cfg(target_arch = "wasm32")]
+    todo: Mutex<(Receiver<Job>, Sender<Finished>)>,
 }
 
 impl Default for ArtCache {
     fn default() -> Self {
         let (jobs, todo) = channel::<Job>();
         let (done, finished) = channel();
+        #[cfg(not(target_arch = "wasm32"))]
         std::thread::spawn(move || {
             // ends by itself when the game closes and drops the sender
             for job in todo {
-                let (_, kind, w, h, variant, _) = job.key.clone();
-                let art = render(&job.text, job.colour, kind, [w as f32 / 10.0, h as f32 / 10.0], variant);
-                let size = (art.w as u32, art.h as u32);
-                let (data, levels) = with_mips(art);
-                if done.send(Finished { key: job.key, size, data, levels }).is_err() {
+                if done.send(draw(job)).is_err() {
                     break;
                 }
             }
         });
-        Self { ready: HashMap::new(), jobs, finished: Mutex::new(finished) }
+        Self {
+            ready: HashMap::new(),
+            jobs,
+            finished: Mutex::new(finished),
+            #[cfg(target_arch = "wasm32")]
+            todo: Mutex::new((todo, done)),
+        }
     }
+}
+
+fn draw(job: Job) -> Finished {
+    let (_, kind, w, h, variant, _) = job.key.clone();
+    let art = render(&job.text, job.colour, kind, [w as f32 / 10.0, h as f32 / 10.0], variant);
+    let size = (art.w as u32, art.h as u32);
+    let (data, levels) = with_mips(art);
+    Finished { key: job.key, size, data, levels }
 }
 
 impl ArtCache {
@@ -915,6 +929,13 @@ pub fn deliver_art(
     mut images: ResMut<Assets<Image>>,
     mut materials: ResMut<Assets<StandardMaterial>>,
 ) {
+    // one a frame in the browser
+    #[cfg(target_arch = "wasm32")]
+    if let Ok(todo) = cache.todo.lock() {
+        if let Ok(job) = todo.0.try_recv() {
+            let _ = todo.1.send(draw(job));
+        }
+    }
     let Ok(finished) = cache.finished.lock() else { return };
     for art in finished.try_iter() {
         let Some(handle) = cache.ready.get(&art.key) else { continue };

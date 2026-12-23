@@ -3,6 +3,7 @@
 
 use crate::missions::{objective_text, side_text, StoryState};
 use crate::net::Session;
+use crate::touch::Phone;
 use crate::types::*;
 use bevy::prelude::*;
 use bevy::window::{CursorGrabMode, PrimaryWindow};
@@ -50,7 +51,10 @@ fn grab(window: &mut Window, on: bool) {
     window.cursor_options.visible = !on;
 }
 
-pub fn lock_mouse(mut windows: Query<&mut Window, With<PrimaryWindow>>) {
+pub fn lock_mouse(phone: Res<Phone>, mut windows: Query<&mut Window, With<PrimaryWindow>>) {
+    if phone.active {
+        return;
+    }
     for mut w in &mut windows {
         grab(&mut w, true);
     }
@@ -87,12 +91,14 @@ pub fn hud_update(
     windows: Query<&Window, With<PrimaryWindow>>,
     mut panels: Query<(&Hud, &mut Text, &mut Node)>,
     mut help: Local<bool>,
+    phone: Res<Phone>,
 ) {
     let Some(me) = players.iter().find(|p| p.is_local) else { return };
     if keys.just_pressed(KeyCode::KeyH) {
         *help = !*help;
     }
-    let free = windows.iter().any(|w| w.cursor_options.grab_mode == CursorGrabMode::None);
+    let phone = phone.active;
+    let free = !phone && windows.iter().any(|w| w.cursor_options.grab_mode == CursorGrabMode::None);
 
     let mut board: Vec<(&str, i32, usize)> = players
         .iter()
@@ -113,10 +119,20 @@ pub fn hud_update(
                     .enumerate()
                     .map(|(i, (tag, fame, up))| format!("{}. {tag}  {fame} fame  {up} up", i + 1))
                     .collect();
+                // no room for the board on a phone; the feed goes there
+                node.display = if phone { Display::None } else { Display::Flex };
                 format!("{}\n{}", session.status(), rows.join("\n"))
             }
             Hud::Feed => {
-                let recent: Vec<&str> = log.0.iter().rev().take(4).map(String::as_str).collect();
+                if phone {
+                    node.left = Val::Auto;
+                    node.bottom = Val::Auto;
+                    node.right = Val::Px(10.0);
+                    node.top = Val::Px(10.0);
+                    node.max_width = Val::Px(360.0);
+                }
+                let lines = if phone { 2 } else { 4 };
+                let recent: Vec<&str> = log.0.iter().rev().take(lines).map(String::as_str).collect();
                 recent.join("\n")
             }
             Hud::Action => {
@@ -126,16 +142,36 @@ pub fn hud_update(
                 } else {
                     String::new()
                 };
-                format!("[{}]  {}{bar}\nH controls   Esc menu", paint.selected.label(), paint.prompt)
+                if phone {
+                    node.bottom = Val::Auto;
+                    node.top = Val::Px(150.0);
+                    node.left = Val::Percent(30.0);
+                }
+                let hint = if phone { "" } else { "\nH controls   Esc menu" };
+                format!("[{}]  {}{bar}{hint}", paint.selected.label(), paint.prompt)
             }
             Hud::Help => {
                 node.display = if *help || free { Display::Flex } else { Display::None };
                 let mouse = if free { "\n\nMouse is free. Click or Esc to resume, Q to quit." } else { "" };
-                format!(
+                if phone {
+                    node.left = Val::Percent(22.0);
+                    "Left stick moves (push far to sprint). Drag to look.\n\
+                     PAINT: hold at a wall.  STYLE: tag, throw-up, piece, poster, sticker.\n\
+                     CLIMB: ladders.  CANS / PASTE: buy supplies.  ?: close this."
+                        .to_string()
+                } else { format!(
                     "WASD move    Shift sprint    Space jump\nE climb ladder    Hold F paint\n\
                      1 tag  2 throw-up  3 piece  4 poster  5 sticker\nB buy cans    V buy posters and stickers{mouse}"
-                )
+                ) }
             }
         };
+        if phone {
+            // name the buttons, not the keys
+            **text = text
+                .replace("hold F", "hold PAINT")
+                .replace("Hold F", "Hold PAINT")
+                .replace("(E)", "(CLIMB)")
+                .replace("B cans / V posters+stickers", "CANS / PASTE");
+        }
     }
 }

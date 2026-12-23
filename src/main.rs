@@ -17,6 +17,7 @@ mod missions;
 mod nav;
 mod net;
 mod player;
+mod touch;
 mod types;
 mod ui;
 
@@ -40,7 +41,8 @@ fn setup(
     commands.spawn((
         DirectionalLight {
             illuminance: 12_000.0,
-            shadows_enabled: true,
+            // shadows cost too much in a phone browser
+            shadows_enabled: !cfg!(target_arch = "wasm32"),
             ..default()
         },
         Transform::from_rotation(Quat::from_euler(EulerRot::XYZ, -0.95, 0.55, 0.0)),
@@ -94,6 +96,7 @@ fn main() {
         primary_window: Some(Window {
             title: "ALL CITY - Graffiti Wars".into(),
             resolution: (1280.0, 720.0).into(),
+            fit_canvas_to_parent: true,
             ..default()
         }),
         ..default()
@@ -103,6 +106,9 @@ fn main() {
         None => app.init_state::<Screen>(),
     };
     app.init_resource::<PaintQueue>()
+        .init_resource::<touch::Phone>()
+        .add_systems(PreUpdate, touch::input.after(bevy::input::InputSystem))
+        .add_systems(Update, touch::draw.run_if(in_state(Screen::Playing)))
         .init_resource::<menu::Menu>()
         .init_resource::<art::ArtCache>()
         .init_resource::<nav::NavGrid>()

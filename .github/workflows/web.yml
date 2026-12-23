@@ -1,0 +1,62 @@
+name: web
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: web
+  cancel-in-progress: true
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - name: Compile for the browser
+        run: |
+          mkdir -p results site
+          set -o pipefail
+          cargo build --release --target wasm32-unknown-unknown --color never 2>&1 | tee results/build.log
+          version=$(cargo metadata --format-version 1 | jq -r '[.packages[]|select(.name=="wasm-bindgen")|.version][0]')
+          cargo install wasm-bindgen-cli --version "$version" --locked
+          wasm-bindgen --target web --no-typescript --out-dir site --out-name all_city \
+            target/wasm32-unknown-unknown/release/all_city_graffiti.wasm
+          cp web/index.html site/
+          touch site/.nojekyll
+          ls -l site | tee -a results/build.log
+      - name: Play it as a phone
+        run: |
+          npm install --no-save playwright@1
+          npx playwright install --with-deps chromium
+          (cd site && python3 -m http.server 8000 >/dev/null 2>&1 &)
+          sleep 2
+          set -o pipefail
+          node web/test.js 2>&1 | tee results/run.log
+      - name: Publish results
+        if: always()
+        run: |
+          cd results
+          git init -q -b ci-web
+          git config user.name ci
+          git config user.email ci@users.noreply.github.com
+          echo "$GITHUB_SHA" > commit.txt
+          tail -c 200000 build.log > b && mv b build.log
+          git add -A
+          git commit -qm "web results for $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-web
+      - name: Put the game online
+        run: |
+          cd site
+          git init -q -b gh-pages
+          git config user.name ci
+          git config user.email ci@users.noreply.github.com
+          git add -A
+          git commit -qm "web build $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
