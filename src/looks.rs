@@ -222,6 +222,18 @@ pub fn atmosphere(mut commands: Commands, camera: Query<Entity, Added<MainCamera
     }
 }
 
+/// Someone standing right at the lens would fill the screen: hide them.
+pub fn clear_the_lens(
+    camera: Query<&Transform, With<MainCamera>>,
+    mut others: Query<(&Transform, &mut Visibility), (With<crate::writers::Walker>, Without<LocalPlayer>)>,
+) {
+    let Ok(cam) = camera.single() else { return };
+    for (at, mut shown) in &mut others {
+        let close = (at.translation + Vec3::Y).distance(cam.translation) < 2.2;
+        *shown = if close { Visibility::Hidden } else { Visibility::Inherited };
+    }
+}
+
 /// A frame on the wall showing exactly where your work will go.
 pub fn outline(
     mut gizmos: Gizmos,

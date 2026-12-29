@@ -85,144 +85,187 @@ def extent(mask, y):
                 return float(xs[0]), float(xs[-1] + 1)
     return TW / 2 - 1.0, TW / 2 + 1.0
 
+VOX = 0.016          # metres per voxel
+CELL = 12            # texels per mesh face, with a 1 px border
+ATLAS_W = 1020
+
+def sample(img, x, y):
+    """bilinear lookup of an image at float pixel positions"""
+    x0, y0 = np.floor(x).astype(int), np.floor(y).astype(int)
+    fx, fy = (x - x0)[:, None], (y - y0)[:, None]
+    h, w = img.shape[:2]
+    at = lambda i, j: img[np.clip(j, 0, h - 1), np.clip(i, 0, w - 1)].astype(np.float32)
+    return ((at(x0, y0) * (1 - fx) + at(x0 + 1, y0) * fx) * (1 - fy)
+            + (at(x0, y0 + 1) * (1 - fx) + at(x0 + 1, y0 + 1) * fx) * fy)
+
+def surface_nets(f):
+    """closed smooth quad mesh around the region where f > 0 (indices are voxel coords)"""
+    nx, ny, nz = f.shape
+    inside = f > 0
+    total = np.zeros((nx - 1, ny - 1, nz - 1, 3)); count = np.zeros((nx - 1, ny - 1, nz - 1))
+    for axis in range(3):
+        a = [slice(None)] * 3; b = [slice(None)] * 3
+        a[axis], b[axis] = slice(0, -1), slice(1, None)
+        cross = inside[tuple(a)] != inside[tuple(b)]
+        idx = np.argwhere(cross)
+        fa, fb = f[tuple(a)][cross], f[tuple(b)][cross]
+        pt = idx.astype(float); pt[:, axis] += fa / (fa - fb)
+        u, v = (axis + 1) % 3, (axis + 2) % 3
+        for du in (0, -1):
+            for dv in (0, -1):
+                c = idx.copy(); c[:, u] += du; c[:, v] += dv
+                ok = (c[:, u] >= 0) & (c[:, v] >= 0) & (c[:, u] < f.shape[u] - 1) & (c[:, v] < f.shape[v] - 1)
+                np.add.at(total, tuple(c[ok].T), pt[ok]); np.add.at(count, tuple(c[ok].T), 1)
+    vid = -np.ones(count.shape, int); used = count > 0
+    vid[used] = np.arange(used.sum())
+    verts = total[used] / count[used][:, None]
+    quads = []
+    for axis in range(3):
+        a = [slice(None)] * 3; b = [slice(None)] * 3
+        a[axis], b[axis] = slice(0, -1), slice(1, None)
+        cross = inside[tuple(a)] != inside[tuple(b)]
+        u, v = (axis + 1) % 3, (axis + 2) % 3
+        for i in np.argwhere(cross):
+            if i[u] == 0 or i[v] == 0:
+                continue
+            q = []
+            for du, dv in ((-1, -1), (0, -1), (0, 0), (-1, 0)):
+                c = i.copy(); c[u] += du; c[v] += dv
+                q.append(vid[tuple(c)])
+            if not inside[tuple(i)]:
+                q.reverse()
+            quads.append(q)
+    return verts, np.array(quads)
+
 def build(front, back, side):
     mf, mb, ms = front[..., 3] > 127, back[..., 3] > 127, side[..., 3] > 127
     mpx = H / CH
-    # side profile per row: nose/front is on the right of the image
-    zlo = np.zeros(TH); zhi = np.zeros(TH)
-    for y in range(TH):
-        a, b = extent(ms, y)
-        zlo[y] = (TW / 2 - b) * mpx; zhi[y] = (TW / 2 - a) * mpx
-    zlo = cv2.GaussianBlur(zlo.reshape(-1, 1), (1, 15), 0).ravel()
-    zhi = cv2.GaussianBlur(zhi.reshape(-1, 1), (1, 15), 0).ravel()
-    zc, half = (zlo + zhi) / 2, np.maximum((zhi - zlo) / 2, 0.02)
-    # rounded thickness across every run of the front silhouette
-    thick = np.zeros((TH, TW), np.float32)
-    for y in range(TH):
-        for a, b in runs(mf[y]):
-            hw = (b - a) / 2
-            x = np.arange(a, b) + 0.5
-            t = np.sqrt(np.clip(1 - ((x - a - hw) / hw) ** 2, 0, 1))
-            d = half[y] * min(1.0, (2 * hw * mpx) / (2 * half[y] * 1.1)) ** 0.7
-            thick[y, a:b] = d * (0.25 + 0.75 * t)
-    blur = cv2.GaussianBlur(thick, (0, 0), 5)
-    weight = cv2.GaussianBlur(mf.astype(np.float32), (0, 0), 5)
-    thick = np.where(mf, blur / np.maximum(weight, 1e-3), 0)
+    fext = [extent(mf, y) for y in range(TH)]
+    bext = [extent(mb, y) for y in range(TH)]
+    sext = [extent(ms, y) for y in range(TH)]
+    # side profile per row: the nose is on the right of the side image
+    zlo = np.array([(TW / 2 - b) * mpx for a, b in sext])
+    zhi = np.array([(TW / 2 - a) * mpx for a, b in sext])
+    zlo = cv2.GaussianBlur(zlo.reshape(-1, 1), (1, 9), 0).ravel()
+    zhi = cv2.GaussianBlur(zhi.reshape(-1, 1), (1, 9), 0).ravel()
 
-    # grid over the silhouette; outside corners snap back onto its outline
-    cont, _ = cv2.findContours(mf.astype(np.uint8), cv2.RETR_LIST, cv2.CHAIN_APPROX_NONE)
-    outline = np.concatenate([c[:, 0, :] for c in cont]).astype(np.float32)
-    ys = np.arange(TH - CH, TH + STEP, STEP).clip(max=TH - 1)
-    xs = np.arange(0, TW, STEP)
-    cells = []
-    for j in range(len(ys) - 1):
-        for i in range(len(xs) - 1):
-            if mf[ys[j]:ys[j + 1] + 1, xs[i]:xs[i + 1] + 1].mean() > 0.2:
-                cells.append((j, i))
-    index, pts = {}, []
-    def vert(j, i):
-        if (j, i) not in index:
-            p = np.array([xs[i], ys[j]], np.float32); edge = False
-            if not mf[ys[j], xs[i]]:
-                k = np.argmin(((outline - p) ** 2).sum(axis=1))
-                p = outline[k]; edge = True
-            index[(j, i)] = len(pts); pts.append((p[0], p[1], edge))
-        return index[(j, i)]
-    quads = [(vert(j, i), vert(j, i + 1), vert(j + 1, i + 1), vert(j + 1, i)) for j, i in cells]
-    used = {}
-    for q in quads:
-        for a, b in zip(q, q[1:] + q[:1]):
-            used[(a, b)] = True
-    rim = [(a, b) for (a, b) in used if (b, a) not in used]
+    # solid volume: each run of the front silhouette gets a rounded cross-section
+    xs = np.arange(-0.56, 0.561, VOX)
+    ys = np.arange(-2 * VOX, H + 3 * VOX, VOX)
+    zs = np.arange(zlo.min() - 3 * VOX, zhi.max() + 3 * VOX, VOX)
+    vol = np.zeros((len(xs), len(ys), len(zs)), np.float32)
+    Z = zs[None, :]
+    for j, wy in enumerate(ys):
+        # average a few sub-samples so thin things and edges come out smooth
+        for off in (-0.33, 0.0, 0.33):
+            row = int(round(TH - 1 - (wy + off * VOX) / mpx))
+            if not TH - CH <= row < TH:
+                continue
+            zc, half = (zlo[row] + zhi[row]) / 2, max((zhi[row] - zlo[row]) / 2, 0.02)
+            occ = np.zeros((len(xs), len(zs)), bool)
+            px = TW / 2 - xs / mpx
+            for a, b in runs(mf[row]):
+                c, hw = (a + b) / 2, max((b - a) / 2, 2.0)
+                width = 2 * hw * mpx
+                depth = half * min(1.0, width / (2 * half * 0.85)) ** 0.6
+                dx = np.abs((px - c) / hw)[:, None]
+                dz = np.abs((Z - zc) / depth)
+                occ |= (dx ** 2.6 + dz ** 2.3) <= 1.0
+            vol[:, j] += occ / 3.0
+    from scipy.ndimage import gaussian_filter
+    vol = gaussian_filter(vol, 0.8)
+    verts, quads = surface_nets(vol - 0.42)
+    pos = np.stack([xs[0] + verts[:, 0] * VOX, ys[0] + verts[:, 1] * VOX, zs[0] + verts[:, 2] * VOX], axis=1)
+    pos[:, 1] = np.maximum(pos[:, 1], 0.0)
+    # relax the stair steps a little
+    edges = np.concatenate([quads[:, [k, (k + 1) % 4]] for k in range(4)])
+    for _ in range(2):
+        acc = np.zeros_like(pos); n = np.zeros(len(pos))
+        np.add.at(acc, edges[:, 0], pos[edges[:, 1]]); np.add.at(n, edges[:, 0], 1)
+        pos = 0.5 * pos + 0.5 * acc / np.maximum(n, 1)[:, None]
 
-    n = len(pts)
-    pos = np.zeros((2 * n, 3))
-    for k, (px, py, edge) in enumerate(pts):
-        yy, xx = int(py), int(px)
-        t = thick[yy, xx]
-        if edge or t == 0:
-            t = half[yy] * 0.12
-        wx = -(px - TW / 2) * mpx
-        wy = (TH - 1 - py) * mpx
-        pos[k] = (wx, wy, zc[yy] - t)          # front faces -Z
-        pos[n + k] = (wx, wy, zc[yy] + t)
-    tris = []
-    for a, b, c, d in quads:
-        tris += [(a, b, c), (a, c, d), (n + a, n + c, n + b), (n + a, n + d, n + c)]
-    for a, b in rim:
-        tris += [(a, n + a, n + b), (a, n + b, b)]
-    tris = np.array(tris)
-    # make sure faces point outward (CCW seen from outside)
-    v = pos[tris]
-    if np.einsum('ij,ij->i', v[:, 0], np.cross(v[:, 1], v[:, 2])).sum() < 0:
-        tris = tris[:, ::-1]
-    v = pos[tris]
-    fn = np.cross(v[:, 1] - v[:, 0], v[:, 2] - v[:, 0])
+    q = pos[quads]
+    fn = np.cross(q[:, 2] - q[:, 0], q[:, 3] - q[:, 1])
+    if np.einsum('ij,ij->i', q.mean(axis=1) - q.mean(axis=(0, 1)), fn).sum() < 0:
+        quads = quads[:, ::-1]; q = pos[quads]; fn = -fn
     vn = np.zeros_like(pos)
-    for c in range(3):
-        np.add.at(vn, tris[:, c], fn)
+    for c in range(4):
+        np.add.at(vn, quads[:, c], fn)
     vn /= np.maximum(np.linalg.norm(vn, axis=1, keepdims=True), 1e-9)
 
+    # bake one little square of texture per face, blending the three photos by
+    # which way each point faces, so there are no seams between them
+    n = len(quads)
+    per_row = ATLAS_W // CELL
+    ah = ((n + per_row - 1) // per_row) * CELL
+    s = np.clip((np.arange(CELL) - 0.5) / (CELL - 2), 0, 1)
+    su, sv = np.meshgrid(s, s)
+    weights = np.stack([(1 - su) * (1 - sv), su * (1 - sv), su * sv, (1 - su) * sv], axis=-1).reshape(-1, 4)
+    P = np.einsum('tk,nkc->ntc', weights, pos[quads]).reshape(-1, 3)
+    N = np.einsum('tk,nkc->ntc', weights, vn[quads]).reshape(-1, 3)
+    N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9)
+    px = TW / 2 - P[:, 0] / mpx
+    py = np.clip(TH - 1 - P[:, 1] / mpx, TH - CH, TH - 1)
+    row = py.astype(int)
+    fe, be, se = np.array(fext)[row], np.array(bext)[row], np.array(sext)[row]
+    fimg, bimg, simg = bleed(front), bleed(back), bleed(side)
+    inset = np.clip(px, fe[:, 0] + 2, np.maximum(fe[:, 1] - 3, fe[:, 0] + 2))
+    cf = sample(fimg, inset, py)
+    frac = np.clip((px - fe[:, 0]) / np.maximum(fe[:, 1] - fe[:, 0], 1), 0.02, 0.98)
+    cb = sample(bimg, be[:, 1] - frac * (be[:, 1] - be[:, 0]), py)
+    zf = np.clip((zhi[row] - P[:, 2]) / np.maximum(zhi[row] - zlo[row], 1e-3), 0.04, 0.96)
+    cs = sample(simg, se[:, 0] + zf * (se[:, 1] - se[:, 0]), py)
+    # the side photo only shows the outer flanks, not the insides of arms and legs
+    outer = np.clip((24 - np.minimum(px - fe[:, 0], fe[:, 1] - px)) / 14, 0, 1)
+    head = np.clip((TH - CH + CH * 0.15 - py) / 20, 0, 1)
+    body = (py > TH - CH + CH * 0.18) & (py < TH - CH + CH * 0.60)
+    wf = np.clip(-N[:, 2], 0, 1) ** 4 + 2e-3 * (N[:, 2] <= 0) + 1e-5
+    wb = np.clip(N[:, 2], 0, 1) ** 4 + 2e-3 * (N[:, 2] > 0) + 1e-5
+    ws = np.abs(N[:, 0]) ** 6 * outer * (1 - head)
+    # on the head, the profile takes over only where the surface really is side-on
+    flank = np.clip((np.abs(N[:, 0]) - 0.78) / 0.18, 0, 1)
+    ws = ws + flank * flank * 2.0 * head
+    # the profile photo has the hand and can in front of the legs: leave them off
+    hips = (py > TH - CH + CH * 0.53) & (py < TH - CH + CH * 0.92)
+    ws = np.where(hips, 0.0, ws)
+    # behind the arm the side photo shows the backpack, so take the back photo there
+    ws = np.where(body & (zf > 0.62), ws * 0.1, ws)
+    col = (cf * wf[:, None] + cb * wb[:, None] + cs * ws[:, None]) / (wf + wb + ws)[:, None]
+    atlas = np.zeros((ah, ATLAS_W, 3), np.uint8)
+    tiles = col.reshape(n, CELL, CELL, 3).clip(0, 255).astype(np.uint8)
+    for i in range(n):
+        y, x = divmod(i, per_row)
+        atlas[y * CELL:(y + 1) * CELL, x * CELL:(x + 1) * CELL] = tiles[i]
+
     # legs swing from the hip; hands and cans stay with the body
-    hip = int(TH - CH + CH * 0.54)
+    hip = TH - CH + CH * 0.54
+    hip_y = (TH - 1 - hip) * mpx
     knee = int(TH - CH + CH * 0.76)
-    lo, hi = extent(mf, knee)
-    legs = runs(mf[knee])
+    legs = runs(mf[knee]); lo, hi = extent(mf, knee)
     mid = (legs[0][1] + legs[-1][0]) / 2 if len(legs) > 1 else (lo + hi) / 2
-
-    # atlas: front | back | side
-    atlas = np.zeros((TH, COL_F + COL_B + COL_S, 3), np.uint8)
-    crop = (TW - COL_F) // 2
-    atlas[:, :COL_F] = bleed(front)[:, crop:crop + COL_F]
-    atlas[:, COL_F:COL_F + COL_B] = bleed(back)[:, crop:crop + COL_B]
-    scrop = (TW - COL_S) // 2
-    atlas[:, COL_F + COL_B:] = bleed(side)[:, scrop:scrop + COL_S]
-    aw = atlas.shape[1]
-    bext = [extent(mb, y) for y in range(TH)]
-    fext = [extent(mf, y) for y in range(TH)]
-    sext = [extent(ms, y) for y in range(TH)]
-
-    parts = [([], {}, []) for _ in range(3)]   # verts, index, tris
-    for t in tris:
-        p = pos[t]
-        nrm = np.cross(p[1] - p[0], p[2] - p[0]); nrm /= max(np.linalg.norm(nrm), 1e-9)
-        c = p.mean(axis=0)
+    parts = [([], []) for _ in range(3)]
+    for i, quad in enumerate(quads):
+        c = pos[quad].mean(axis=0)
         cx, cy = TW / 2 - c[0] / mpx, TH - 1 - c[1] / mpx
-        # the side photo only belongs on the outermost flanks; inner sides keep front/back
-        smooth = vn[t].mean(axis=0); smooth /= max(np.linalg.norm(smooth), 1e-9)
-        ra, rb = fext[int(np.clip(cy, 0, TH - 1))]
-        outer = min(cx - ra, rb - cx) < 14
-        which = 2 if (abs(smooth[0]) > 0.8 and outer) else (0 if smooth[2] < 0 else 1)
-        part = 0
-        if cy > hip and lo - 12 <= cx <= hi + 12:
-            part = 1 if cx < mid else 2
-        verts, idx, out = parts[part]
-        tri = []
-        for k in t:
-            key = (int(k), which)
-            if key not in idx:
-                x, y, z = pos[k]
-                px, py = TW / 2 - x / mpx, TH - 1 - y / mpx
-                row = int(np.clip(py, 0, TH - 1))
-                if which == 0:
-                    u = np.clip(px - crop, 1, COL_F - 1)
-                elif which == 1:
-                    (fa, fb), (ba, bb) = fext[row], bext[row]
-                    f = np.clip((px - fa) / max(fb - fa, 1), 0, 1)
-                    u = COL_F + np.clip(bb - f * (bb - ba) - crop, 2, COL_B - 2)
-                else:
-                    a, b = sext[row]
-                    f = np.clip((zhi[row] - z) / max(zhi[row] - zlo[row], 1e-3), 0.04, 0.96)
-                    u = COL_F + COL_B + np.clip(a + f * (b - a) - scrop, 2, COL_S - 2)
-                idx[key] = len(verts)
-                verts.append((*pos[k], *vn[k], u / aw, np.clip(py, 0, TH - 1) / TH))
-            tri.append(idx[key])
-        out.append(tri)
-    pivot_y = (TH - 1 - hip) * mpx
-    blob = struct.pack('<f', pivot_y)
-    for verts, _, out in parts:
-        blob += struct.pack('<II', len(verts), len(out) * 3)
-        blob += np.array(verts, '<f4').tobytes() + np.array(out, '<u4').tobytes()
+        leg = 0
+        if lo - 12 <= cx <= hi + 12:
+            leg = 1 if cx < mid else 2
+        # a short overlap at the hip hides the join while walking
+        where = [leg] if (cy > hip and leg) else [0]
+        if leg and hip - 30 < cy <= hip + 14:
+            where = [0, leg]
+        y, x = divmod(i, per_row)
+        corners = [(1, 1), (CELL - 1, 1), (CELL - 1, CELL - 1), (1, CELL - 1)]
+        for part in where:
+            vs, tri = parts[part]
+            base = len(vs)
+            for k, (du, dv) in zip(quad, corners):
+                vs.append((*pos[k], *vn[k], (x * CELL + du) / ATLAS_W, (y * CELL + dv) / ah))
+            tri += [base, base + 1, base + 2, base, base + 2, base + 3]
+    blob = struct.pack('<f', hip_y)
+    for vs, tri in parts:
+        blob += struct.pack('<II', len(vs), len(tri))
+        blob += np.array(vs, '<f4').tobytes() + np.array(tri, '<u4').tobytes()
     return blob, atlas, parts
 
 if __name__ == '__main__':
@@ -233,7 +276,9 @@ if __name__ == '__main__':
     for i, (f, b, s) in enumerate(zip(fronts, b1 + b5, s1 + s5)):
         blob, atlas, parts = build(f, b, s)
         open(f'{out}/w{i + 1}.bin', 'wb').write(blob)
-        cv2.imwrite(f'{out}/w{i + 1}.png', atlas, [cv2.IMWRITE_PNG_COMPRESSION, 9])
+        # 256 colours keeps the phone download small
+        from PIL import Image
+        Image.fromarray(atlas[..., ::-1].copy()).quantize(256, dither=Image.Dither.NONE).save(f'{out}/w{i + 1}.png')
         # portrait for character select
         cv2.imwrite(f'{out}/p{i + 1}.png', cv2.resize(f, (128, 256), interpolation=cv2.INTER_AREA))
-        print(i + 1, [len(p[2]) for p in parts], len(blob))
+        print(i + 1, [len(p[1]) // 3 for p in parts], len(blob), atlas.shape)

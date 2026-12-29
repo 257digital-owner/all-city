@@ -123,7 +123,7 @@ fn main() {
         .add_systems(OnEnter(Screen::Playing), looks::load_sounds)
         .add_systems(
             Update,
-            (looks::skin, looks::atmosphere, looks::outline, looks::play_sounds)
+            (looks::skin, looks::atmosphere, looks::outline, looks::play_sounds, looks::clear_the_lens)
                 .run_if(in_state(Screen::Playing)),
         )
         .add_systems(Update, touch::draw.run_if(in_state(Screen::Playing)))
