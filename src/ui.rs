@@ -106,12 +106,20 @@ pub fn hud_update(
     mut help: Local<bool>,
     phone: Res<Phone>,
     auto: Res<crate::autoplay::AutoPlay>,
+    time: Res<Time>,
+    mut news: Local<(String, f32)>,
 ) {
     let Some(me) = players.iter().find(|p| p.is_local) else { return };
     if keys.just_pressed(KeyCode::KeyH) {
         *help = !*help;
     }
     let phone = phone.active;
+    // the feed shows news for a few seconds, then gets out of the way
+    let latest = log.0.last().cloned().unwrap_or_default();
+    if news.0 != latest {
+        *news = (latest, time.elapsed_secs());
+    }
+    let fresh = time.elapsed_secs() - news.1 < 7.0;
     let free = !phone && windows.iter().any(|w| w.cursor_options.grab_mode == CursorGrabMode::None);
 
     let mut board: Vec<(&str, i32, usize, Color)> = players
@@ -149,7 +157,8 @@ pub fn hud_update(
                     node.top = Val::Px(10.0);
                     node.max_width = Val::Px(360.0);
                 }
-                let lines = if phone { 2 } else { 4 };
+                node.display = if fresh { Display::Flex } else { Display::None };
+                let lines = if phone { 1 } else { 3 };
                 let recent: Vec<&str> = log.0.iter().rev().take(lines).map(String::as_str).collect();
                 recent.join("\n")
             }
@@ -165,7 +174,7 @@ pub fn hud_update(
                     node.bottom = Val::Px(10.0);
                     node.left = Val::Percent(21.0);
                 }
-                let hint = if phone { "" } else { "\nH controls   Esc menu" };
+                let hint = if phone { "" } else { "   (H: controls)" };
                 if auto.on {
                     format!("AUTO PLAY - recording a test log. {} to stop.", if phone { "Tap AUTO" } else { "Press P" })
                 } else {

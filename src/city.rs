@@ -30,11 +30,13 @@ fn spawn_box(
     size: Vec3,
     color: Color,
 ) -> Entity {
+    // looks::skin gives it a shared textured mesh and material
+    let _ = (meshes, materials);
     commands
         .spawn((
-            Mesh3d(meshes.add(Cuboid::new(size.x, size.y, size.z))),
-            MeshMaterial3d(mat(materials, color)),
+            crate::looks::Surface { center, size, color },
             Transform::from_translation(center),
+            Visibility::default(),
         ))
         .id()
 }
@@ -137,7 +139,7 @@ pub fn spawn_city(
     // ---- ground / streets ----
     spawn_box(commands, meshes, materials,
         Vec3::new(0.0, -0.5, 0.0), Vec3::new(360.0, 1.0, 360.0),
-        Color::srgb(0.16, 0.16, 0.18));
+        Color::srgb(0.20, 0.20, 0.22));
     for i in -2..=2 {
         let c = i as f32 * 64.0;
         // road centre lines

@@ -13,6 +13,7 @@ mod autoplay;
 mod bots;
 mod city;
 mod graffiti;
+mod looks;
 mod menu;
 mod missions;
 mod nav;
@@ -39,11 +40,10 @@ fn setup(
     mut images: ResMut<Assets<Image>>,
     session: Res<net::Session>,
 ) {
-    commands.insert_resource(ClearColor(Color::srgb(0.55, 0.75, 0.92)));
-
     commands.spawn((
         DirectionalLight {
-            illuminance: 12_000.0,
+            illuminance: 7_500.0,
+            color: Color::srgb(1.0, 0.94, 0.82),
             // shadows cost too much in a phone browser
             shadows_enabled: !cfg!(target_arch = "wasm32"),
             ..default()
@@ -120,6 +120,12 @@ fn main() {
     app.init_resource::<PaintQueue>()
         .init_resource::<touch::Phone>()
         .add_systems(PreUpdate, touch::input.after(bevy::input::InputSystem))
+        .add_systems(OnEnter(Screen::Playing), looks::load_sounds)
+        .add_systems(
+            Update,
+            (looks::skin, looks::atmosphere, looks::outline, looks::play_sounds)
+                .run_if(in_state(Screen::Playing)),
+        )
         .add_systems(Update, touch::draw.run_if(in_state(Screen::Playing)))
         .init_resource::<menu::Menu>()
         .init_resource::<art::ArtCache>()

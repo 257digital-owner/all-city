@@ -45,6 +45,18 @@
     }
   });
 </script>
+<script>
+  // browsers keep sound off until you touch the page
+  const audio = [];
+  for (const name of ['AudioContext', 'webkitAudioContext']) {
+    if (window[name]) window[name] = class extends window[name] {
+      constructor(...args) { super(...args); audio.push(this); }
+    };
+  }
+  for (const kind of ['touchend', 'pointerup', 'keydown']) {
+    addEventListener(kind, () => audio.forEach(a => a.state === 'suspended' && a.resume()), true);
+  }
+</script>
 <script type="module">
   import init from './all_city.js';
   const loading = document.getElementById('loading');

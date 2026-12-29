@@ -5,7 +5,8 @@ edition = "2021"
 
 [dependencies]
 # Pinned for API stability. The code uses Mesh3d / MeshMaterial3d (Bevy 0.15+ style).
-bevy = "0.16"
+# wav: the spray sounds are generated in code
+bevy = { version = "0.16", features = ["wav"] }
 
 [profile.dev]
 opt-level = 1

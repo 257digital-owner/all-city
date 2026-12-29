@@ -306,7 +306,7 @@ pub fn graffiti_input(
             None => {
                 paint.target_wall = None;
                 paint.progress = 0.0;
-                paint.prompt = "Find a wall. Ladders (E) get you to heavens, roofs, billboards.".into();
+                paint.prompt = "Walk up to a wall".into();
             }
         }
 
